@@ -11,6 +11,12 @@ BASE_URL = "https://expresssolutions.com/categoria-producto/celulares/"
 IMG_DIR = "assets/img"
 OUTPUT_MD = "index.md"
 
+# Datos comerciales personalizables para el pie de página
+STORE_TAGLINE = "Catálogo de Dispositivos Móviles"
+STORE_HOURS = "Atención por WhatsApp: Lun – Sáb · 9:00 AM – 7:00 PM"
+DELIVERY_INFO = "Coordinación de entrega directa y confirmación de colores al momento del pedido"
+WARRANTY_INFO = "Equipos verificados · Consulta condiciones de garantía antes de confirmar tu compra"
+
 os.makedirs(IMG_DIR, exist_ok=True)
 
 BRAND_MAP = [
@@ -63,13 +69,55 @@ def sanitize_text(text: str) -> str:
     return re.sub(r"\s+", " ", cleaned).strip()
 
 
+def normalize_specs(raw_specs: str) -> str:
+    """Normaliza RAM, RAM virtual y almacenamiento a un formato legible y uniforme."""
+    if not raw_specs:
+        return "Edición Estándar"
+    s = raw_specs.strip()
+    if s.lower() in {"edición estándar", "edicion estandar", "estándar", "estandar", "standard"}:
+        return "Edición Estándar"
+
+    virtual_ram = None
+    m_virt = re.search(r"\(\s*\+?\s*(\d+)\s*(?:gb)?\s*virtual\s*\)", s, flags=re.IGNORECASE)
+    if m_virt:
+        virtual_ram = f"+{m_virt.group(1)} GB virtual"
+        s_clean = re.sub(r"\(\s*\+?\s*(\d+)\s*(?:gb)?\s*virtual\s*\)", "", s, flags=re.IGNORECASE)
+    else:
+        s_clean = s
+
+    tokens = re.findall(r"(\d+)\s*(tb|gb)?", s_clean, flags=re.IGNORECASE)
+    if not tokens:
+        return re.sub(r"\s*gb\b", " GB", s, flags=re.IGNORECASE).strip()
+
+    parts = []
+    for num, unit in tokens:
+        u = (unit or "GB").upper()
+        if u not in {"GB", "TB"}:
+            u = "GB"
+        parts.append((int(num), u))
+
+    if len(parts) >= 3:
+        ram_val, ram_unit = parts[0]
+        virt_val, virt_unit = parts[1]
+        stor_val, stor_unit = parts[-1]
+        return f"{ram_val} {ram_unit} (+{virt_val} {virt_unit} virtual) · {stor_val} {stor_unit}"
+    if len(parts) == 2:
+        ram_val, ram_unit = parts[0]
+        stor_val, stor_unit = parts[1]
+        ram_str = f"{ram_val} {ram_unit}" + (f" ({virtual_ram})" if virtual_ram else "")
+        return f"{ram_str} · {stor_val} {stor_unit}"
+
+    val, u = parts[0]
+    return f"{val} {u}"
+
+
 def split_model_and_specs(raw_title: str) -> tuple[str, str]:
-    """Separa el nombre limpio del modelo y su capacidad entre paréntesis."""
+    """Separa el nombre limpio del modelo y su capacidad normalizada."""
     match = re.search(r"\(([^)]+)\)", raw_title)
     if match:
-        specs = match.group(1).strip()
+        raw_specs = match.group(1).strip()
         clean_name = re.sub(r"\s*\([^)]+\)\s*", " ", raw_title).strip()
-        return clean_name, specs
+        return clean_name, normalize_specs(raw_specs)
     return raw_title, "Edición Estándar"
 
 
@@ -197,7 +245,7 @@ def generate_modern_site(products: list[dict]) -> None:
         safe_model = html.escape(p["model"])
         safe_specs = html.escape(p["specs"])
         safe_brand = html.escape(p["brand"])
-        search_attr = html.escape(f"{p['brand']} {p['full_title']}".lower())
+        search_attr = html.escape(f"{p['brand']} {p['full_title']} {p['specs']}".lower())
 
         img_tag = (
             f'<img src="{p["img"]}" alt="{safe_model}" loading="lazy">'
@@ -247,7 +295,7 @@ layout: null
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Catálogo de Dispositivos Móviles</title>
+  <title>{html.escape(STORE_TAGLINE)}</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -259,11 +307,10 @@ layout: null
       --muted: #64748b;
       --border: #e2e8f0;
       --accent: #2563eb;
-      --accent-2: #06b6d4;
       --wa: #16a34a;
-      --wa-hover: #15803d;
     }}
     * {{ box-sizing: border-box; }}
+    html {{ scroll-behavior: smooth; }}
     body {{
       margin: 0;
       font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
@@ -362,7 +409,7 @@ layout: null
     }}
     .main-wrap {{
       max-width: 1220px;
-      margin: -22px auto 48px;
+      margin: -22px auto 36px;
       padding: 0 16px;
       position: relative;
       z-index: 2;
@@ -508,10 +555,10 @@ layout: null
     .spec-pill {{
       background: #f1f5f9;
       color: #1e293b;
-      font-size: 0.75rem;
+      font-size: 0.74rem;
       font-weight: 600;
-      padding: 3px 8px;
-      border-radius: 6px;
+      padding: 4px 9px;
+      border-radius: 7px;
     }}
     .spec-pill.muted {{
       color: var(--muted);
@@ -590,12 +637,51 @@ layout: null
       border-radius: 999px;
       box-shadow: 0 10px 25px rgba(22, 163, 74, 0.4);
     }}
-    footer {{
-      text-align: center;
-      padding: 24px 16px 72px;
-      color: var(--muted);
-      font-size: 0.82rem;
+    .site-footer {{
+      background: #0f172a;
+      color: #e2e8f0;
+      padding: 36px 16px 88px;
+      margin-top: 24px;
     }}
+    .footer-inner {{
+      max-width: 1220px;
+      margin: 0 auto;
+    }}
+    .footer-grid {{
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.2);
+    }}
+    .footer-col h4 {{
+      margin: 0 0 8px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: #ffffff;
+    }}
+    .footer-col p {{
+      margin: 0;
+      font-size: 0.84rem;
+      line-height: 1.5;
+      color: #94a3b8;
+    }}
+    .footer-bottom {{
+      padding-top: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.8rem;
+      color: #94a3b8;
+    }}
+    .back-top {{
+      color: #38bdf8;
+      text-decoration: none;
+      font-weight: 600;
+    }}
+    .back-top:hover {{ text-decoration: underline; }}
     @media (max-width: 540px) {{
       .hero {{ padding: 24px 14px 38px; }}
       .grid {{ grid-template-columns: repeat(2, 1fr); gap: 10px; }}
@@ -605,22 +691,23 @@ layout: null
       .card-media {{ height: 130px; padding: 10px; }}
       .card-body {{ padding: 4px 10px 12px; gap: 7px; }}
       .model {{ font-size: 0.9rem; }}
+      .spec-pill {{ font-size: 0.69rem; padding: 3px 7px; }}
       .price {{ font-size: 1.12rem; }}
       .btn-wa {{ font-size: 0.78rem; padding: 9px 8px; gap: 5px; }}
       .btn-wa svg {{ width: 14px; height: 14px; }}
     }}
   </style>
 </head>
-<body>
+<body id="top">
   <header class="hero">
     <div class="hero-inner">
       <div class="hero-pill">⚡ Equipos Nuevos · Entrega Rápida · Garantía</div>
-      <h1>Catálogo de Dispositivos Móviles</h1>
+      <h1>{html.escape(STORE_TAGLINE)}</h1>
       <p>Explora los modelos disponibles por marca y capacidad. Haz clic en cualquier equipo para consultar colores y coordinar tu pedido directo por WhatsApp.</p>
       <div class="toolbar">
         <div class="search-wrap">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-          <input id="catSearch" class="search-box" type="search" placeholder="Buscar por marca, modelo o memoria (ej. 128GB)...">
+          <input id="catSearch" class="search-box" type="search" placeholder="Buscar por marca, modelo o memoria (ej. 128 GB)...">
         </div>
         <select id="sortSelect" class="sort-select" aria-label="Ordenar productos">
           <option value="default">Ordenar: Por marca</option>
@@ -651,14 +738,33 @@ layout: null
     </div>
   </main>
 
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <h4>Atención y Pedidos</h4>
+          <p>{html.escape(STORE_HOURS)}<br>Respuesta directa por WhatsApp sin intermediarios.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Entrega y Disponibilidad</h4>
+          <p>{html.escape(DELIVERY_INFO)}.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Garantía y Soporte</h4>
+          <p>{html.escape(WARRANTY_INFO)}.</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>{html.escape(STORE_TAGLINE)} · Precios expresados en USD</span>
+        <a class="back-top" href="#top">↑ Volver arriba</a>
+      </div>
+    </div>
+  </footer>
+
   <a class="fab-wa" href="{general_wa}" target="_blank" rel="noopener">
     {wa_icon}
     <span>Consultar por WhatsApp</span>
   </a>
-
-  <footer>
-    Catálogo actualizado automáticamente · Colores sujetos a disponibilidad al momento de confirmar tu pedido.
-  </footer>
 
   <script>
     (function() {{
