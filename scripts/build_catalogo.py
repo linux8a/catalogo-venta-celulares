@@ -1,3 +1,4 @@
+import json
 import os
 import re
 import urllib.parse
@@ -7,8 +8,8 @@ from bs4 import BeautifulSoup
 WHATSAPP_NUMBER = "5352725002"
 MARGEN_GANANCIA = 0.0
 BASE_URL = "https://expresssolutions.com/categoria-producto/celulares/"
-IMG_DIR = "./assets/img"
-OUTPUT_MD = "./index.md"
+IMG_DIR = "assets/img"
+OUTPUT_MD = "index.md"
 
 os.makedirs(IMG_DIR, exist_ok=True)
 
@@ -49,21 +50,22 @@ def sanitize_text(text: str) -> str:
 def download_image(session: requests.Session, img_url: str, slug: str) -> str:
     if not img_url or img_url.startswith("data:"):
         return ""
-    ext = os.path.splitext(urllib.parse.urlparse(img_url).path)[1] or ".jpg"
+    ext = os.path.splitext(urllib.parse.urlparse(img_url).path)[1].lower() or ".jpg"
+    if ext not in {".jpg", ".jpeg", ".png", ".webp"}:
+        ext = ".jpg"
     local_path = os.path.join(IMG_DIR, f"{slug}{ext}")
-    if not os.path.exists(local_path):
-        try:
-            r = session.get(img_url, timeout=15)
-            if r.status_code == 200 and r.content:
-                with open(local_path, "wb") as f:
-                    f.write(r.content)
-        except Exception:
-            return ""
-    return f"./{local_path}"
+    try:
+        r = session.get(img_url, timeout=15)
+        if r.status_code == 200 and r.content:
+            with open(local_path, "wb") as f:
+                f.write(r.content)
+            return f"./assets/img/{slug}{ext}"
+    except Exception:
+        pass
+    return f"./assets/img/{slug}{ext}" if os.path.exists(local_path) else ""
 
 
 def extract_price(item) -> float | None:
-    # Prioriza precio rebajado (<ins>) si existe; si no, toma el último monto visible
     ins_amounts = item.select(".price ins .woocommerce-Price-amount, ins .amount")
     candidates = ins_amounts if ins_amounts else item.select(".price .woocommerce-Price-amount, .amount")
     for el in reversed(candidates):
@@ -78,7 +80,8 @@ def extract_price(item) -> float | None:
     return None
 
 
-def fetch_page(session: requests.Session, page: int) -> requests.Response | None:
+def scrape_catalog() -> list[dict]:
+    session = requests.Session()
     headers = {
         "User-Agent": (
             "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
@@ -89,38 +92,24 @@ def fetch_page(session: requests.Session, page: int) -> requests.Response | None
         "Accept-Language": "es-ES,es;q=0.9,en;q=0.8",
         "Referer": BASE_URL,
     }
-    urls = [BASE_URL] if page == 1 else [f"{BASE_URL}page/{page}/", f"{BASE_URL}?paged={page}"]
-    for url in urls:
-        resp = session.get(url, headers=headers, timeout=20, allow_redirects=True)
-        print(f"[Página {page}] GET {url} -> HTTP {resp.status_code}")
-        if resp.status_code == 200 and "li.product" in resp.text or "product" in resp.text:
-            return resp
-    return None
-
-
-def scrape_catalog():
-    session = requests.Session()
     products = []
-    seen_keys = set()
+    seen = set()
     page = 1
 
-    while page <= 15:
-        resp = fetch_page(session, page)
-        if not resp:
+    while page <= 10:
+        url = BASE_URL if page == 1 else f"{BASE_URL}page/{page}/"
+        resp = session.get(url, headers=headers, timeout=20, allow_redirects=True)
+        if resp.status_code != 200:
             break
 
         soup = BeautifulSoup(resp.text, "html.parser")
         items = soup.select("ul.products li.product, li.product")
-        print(f"[Página {page}] Elementos detectados: {len(items)}")
         if not items:
             break
 
-        added_in_page = 0
+        added = 0
         for item in items:
-            title_el = (
-                item.select_one(".woocommerce-loop-product__title")
-                or item.select_one("h2, h3, .product-title")
-            )
+            title_el = item.select_one(".woocommerce-loop-product__title") or item.select_one("h2, h3")
             if not title_el:
                 continue
 
@@ -130,86 +119,153 @@ def scrape_catalog():
                 continue
 
             final_price = round(base_price * (1 + MARGEN_GANANCIA), 2)
-            dedup_key = f"{raw_title.lower()}|{final_price:.2f}"
-            if dedup_key in seen_keys:
+            key = f"{raw_title.lower()}|{final_price:.2f}"
+            if key in seen:
                 continue
-            seen_keys.add(dedup_key)
+            seen.add(key)
 
+            slug = slugify(raw_title)
             brand = detect_brand(raw_title)
-            slug = slugify(f"{raw_title}-{final_price:.2f}")
 
             img_el = item.select_one("img")
-            img_src = ""
+            img_url = ""
             if img_el:
-                img_src = (
-                    img_el.get("data-lazy-src")
-                    or img_el.get("data-src")
-                    or img_el.get("src")
-                    or ""
-                )
-            local_img = download_image(session, img_src, slug)
+                img_url = img_el.get("data-lazy-src") or img_el.get("data-src") or img_el.get("src") or ""
 
+            local_img = download_image(session, img_url, slug)
             products.append({
                 "brand": brand,
                 "model": raw_title,
                 "price": final_price,
                 "img": local_img,
             })
-            added_in_page += 1
+            added += 1
 
-        print(f"[Página {page}] Productos nuevos agregados: {added_in_page}")
-        if added_in_page == 0:
+        if added == 0:
             break
-
         page += 1
 
     return products
 
 
-def generate_markdown(products):
-    grouped = {}
-    for p in products:
-        grouped.setdefault(p["brand"], []).append(p)
+def generate_responsive_markdown(products: list[dict]) -> None:
+    brands = sorted({p["brand"] for p in products})
+    cards_html = []
 
-    lines = [
-        "---",
-        "layout: default",
-        "title: Catálogo de Dispositivos Móviles",
-        "---",
-        "",
-        "# 📱 Catálogo de Dispositivos Móviles",
-        "",
-        "_Precios expresados en USD · Consulta colores disponibles directamente por WhatsApp._",
-        "",
+    for p in sorted(products, key=lambda x: (x["brand"], x["price"])):
+        msg = urllib.parse.quote(
+            f"Hola, me interesa el {p['model']} (${p['price']:.2f}). ¿Qué colores tienes disponibles?"
+        )
+        wa_url = f"https://wa.me/{WHATSAPP_NUMBER}?text={msg}"
+        img_tag = (
+            f'<img src="{p["img"]}" alt="{p["model"]}" loading="lazy">'
+            if p["img"]
+            else '<div class="no-img">📱</div>'
+        )
+        cards_html.append(f"""
+        <article class="card" data-brand="{p['brand']}" data-search="{(p['brand'] + ' ' + p['model']).lower()}">
+          <div class="card-media">{img_tag}</div>
+          <div class="card-body">
+            <span class="badge">{p['brand']}</span>
+            <h3 class="model">{p['model']}</h3>
+            <p class="price">${p['price']:.2f} <span>USD</span></p>
+            <a class="btn-wa" href="{wa_url}" target="_blank" rel="noopener">Pedir por WhatsApp</a>
+          </div>
+        </article>""")
+
+    brand_buttons = ['<button class="chip active" data-brand="ALL">Todos</button>'] + [
+        f'<button class="chip" data-brand="{b}">{b}</button>' for b in brands
     ]
 
-    for brand in sorted(grouped.keys()):
-        lines.append(f"## {brand}")
-        lines.append("")
-        lines.append("| Vista | Modelo y Capacidad | Precio | Pedido Directo |")
-        lines.append("| :---: | :--- | :---: | :---: |")
+    content = f"""---
+layout: default
+title: Catálogo de Dispositivos Móviles
+---
 
-        for item in sorted(grouped[brand], key=lambda x: x["price"]):
-            img_md = (
-                f'<img src="{item["img"]}" width="65" alt="{item["model"]}">'
-                if item["img"]
-                else "📱"
-            )
-            msg = urllib.parse.quote(
-                f"Hola, me interesa el {item['model']} (${item['price']:.2f}). ¿Qué colores tienes disponibles?"
-            )
-            wa_link = f"[📲 Pedir](https://wa.me/{WHATSAPP_NUMBER}?text={msg})"
-            lines.append(
-                f"| {img_md} | **{item['model']}** | **${item['price']:.2f}** | {wa_link} |"
-            )
+<style>
+  .cat-wrap {{ max-width: 1200px; margin: 0 auto; padding: 16px; font-family: system-ui, -apple-system, sans-serif; }}
+  .cat-header {{ display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 16px; }}
+  .cat-title {{ margin: 0; font-size: clamp(1.4rem, 2.5vw, 2rem); color: #0f172a; }}
+  .cat-sub {{ margin: 4px 0 0; color: #475569; font-size: 0.95rem; }}
+  .search-box {{ flex: 1 1 240px; max-width: 340px; padding: 10px 14px; border: 1px solid #cbd5e1; border-radius: 10px; font-size: 0.95rem; }}
+  .chips {{ display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }}
+  .chip {{ border: 1px solid #cbd5e1; background: #fff; color: #1e293b; padding: 6px 12px; border-radius: 999px; cursor: pointer; font-size: 0.85rem; transition: .15s; }}
+  .chip.active, .chip:hover {{ background: #0f172a; color: #fff; border-color: #0f172a; }}
+  .grid {{ display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 16px; }}
+  .card {{ background: #fff; border: 1px solid #e2e8f0; border-radius: 14px; overflow: hidden; display: flex; flex-direction: column; box-shadow: 0 2px 8px rgba(15,23,42,.04); transition: transform .15s, box-shadow .15s; }}
+  .card:hover {{ transform: translateY(-3px); box-shadow: 0 8px 20px rgba(15,23,42,.08); }}
+  .card-media {{ background: #f8fafc; height: 165px; display: flex; align-items: center; justify-content: center; padding: 12px; }}
+  .card-media img {{ max-height: 100%; max-width: 100%; object-fit: contain; }}
+  .no-img {{ font-size: 2.5rem; }}
+  .card-body {{ padding: 14px; display: flex; flex-direction: column; flex: 1; gap: 8px; }}
+  .badge {{ align-self: flex-start; background: #eef2ff; color: #3730a3; font-size: 0.75rem; font-weight: 600; padding: 3px 8px; border-radius: 6px; }}
+  .model {{ margin: 0; font-size: 1rem; color: #0f172a; line-height: 1.3; }}
+  .price {{ margin: auto 0 4px; font-size: 1.2rem; font-weight: 700; color: #0f172a; }}
+  .price span {{ font-size: 0.75rem; font-weight: 500; color: #64748b; }}
+  .btn-wa {{ display: block; text-align: center; text-decoration: none; background: #16a34a; color: #fff; font-weight: 600; font-size: 0.9rem; padding: 9px 12px; border-radius: 9px; }}
+  .btn-wa:hover {{ background: #15803d; }}
+  @media (max-width: 480px) {{
+    .grid {{ grid-template-columns: repeat(2, 1fr); gap: 10px; }}
+    .card-media {{ height: 125px; }}
+    .card-body {{ padding: 10px; }}
+    .model {{ font-size: 0.9rem; }}
+    .btn-wa {{ font-size: 0.8rem; padding: 8px; }}
+  }}
+</style>
 
-        lines.append("")
+<div class="cat-wrap">
+  <div class="cat-header">
+    <div>
+      <h1 class="cat-title">Catálogo de Dispositivos Móviles</h1>
+      <p class="cat-sub">Precios en USD · Consulta colores disponibles directamente por WhatsApp</p>
+    </div>
+    <input id="catSearch" class="search-box" type="search" placeholder="Buscar modelo o marca...">
+  </div>
+
+  <div class="chips" id="brandChips">
+    {''.join(brand_buttons)}
+  </div>
+
+  <div class="grid" id="catalogGrid">
+    {''.join(cards_html)}
+  </div>
+</div>
+
+<script>
+  (function() {{
+    const chips = document.querySelectorAll('#brandChips .chip');
+    const search = document.getElementById('catSearch');
+    const cards = document.querySelectorAll('#catalogGrid .card');
+    let activeBrand = 'ALL';
+
+    function filterCards() {{
+      const q = (search.value || '').trim().toLowerCase();
+      cards.forEach(card => {{
+        const matchBrand = activeBrand === 'ALL' || card.dataset.brand === activeBrand;
+        const matchText = !q || card.dataset.search.includes(q);
+        card.style.display = (matchBrand && matchText) ? '' : 'none';
+      }});
+    }}
+
+    chips.forEach(chip => {{
+      chip.addEventListener('click', () => {{
+        chips.forEach(c => c.classList.remove('active'));
+        chip.classList.add('active');
+        activeBrand = chip.dataset.brand;
+        filterCards();
+      }});
+    }});
+
+    search.addEventListener('input', filterCards);
+  }})();
+</script>
+"""
 
     with open(OUTPUT_MD, "w", encoding="utf-8") as f:
-        f.write("\n".join(lines))
+        f.write(content.strip() + "\n")
 
 
 if __name__ == "__main__":
     items = scrape_catalog()
-    generate_markdown(items)
-    print(f"Catálogo generado con {len(items)} productos únicos.")
+    generate_responsive_markdown(items)
+    print(f"Generado {OUTPUT_MD} con {len(items)} productos.")
