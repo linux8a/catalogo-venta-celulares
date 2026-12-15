@@ -1,7 +1,4 @@
----
-# layout: default
-# title: Catálogo de Dispositivos Móviles
----
+
 
 <style>
   .cat-wrap { max-width: 1200px; margin: 0 auto; padding: 16px; font-family: system-ui, -apple-system, sans-serif; }
