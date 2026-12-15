@@ -18,11 +18,10 @@ layout: null
       --muted: #64748b;
       --border: #e2e8f0;
       --accent: #2563eb;
-      --accent-2: #06b6d4;
       --wa: #16a34a;
-      --wa-hover: #15803d;
     }
     * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
     body {
       margin: 0;
       font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
@@ -121,7 +120,7 @@ layout: null
     }
     .main-wrap {
       max-width: 1220px;
-      margin: -22px auto 48px;
+      margin: -22px auto 36px;
       padding: 0 16px;
       position: relative;
       z-index: 2;
@@ -267,10 +266,10 @@ layout: null
     .spec-pill {
       background: #f1f5f9;
       color: #1e293b;
-      font-size: 0.75rem;
+      font-size: 0.74rem;
       font-weight: 600;
-      padding: 3px 8px;
-      border-radius: 6px;
+      padding: 4px 9px;
+      border-radius: 7px;
     }
     .spec-pill.muted {
       color: var(--muted);
@@ -349,12 +348,51 @@ layout: null
       border-radius: 999px;
       box-shadow: 0 10px 25px rgba(22, 163, 74, 0.4);
     }
-    footer {
-      text-align: center;
-      padding: 24px 16px 72px;
-      color: var(--muted);
-      font-size: 0.82rem;
+    .site-footer {
+      background: #0f172a;
+      color: #e2e8f0;
+      padding: 36px 16px 88px;
+      margin-top: 24px;
     }
+    .footer-inner {
+      max-width: 1220px;
+      margin: 0 auto;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.2);
+    }
+    .footer-col h4 {
+      margin: 0 0 8px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: #ffffff;
+    }
+    .footer-col p {
+      margin: 0;
+      font-size: 0.84rem;
+      line-height: 1.5;
+      color: #94a3b8;
+    }
+    .footer-bottom {
+      padding-top: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.8rem;
+      color: #94a3b8;
+    }
+    .back-top {
+      color: #38bdf8;
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .back-top:hover { text-decoration: underline; }
     @media (max-width: 540px) {
       .hero { padding: 24px 14px 38px; }
       .grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
@@ -364,13 +402,14 @@ layout: null
       .card-media { height: 130px; padding: 10px; }
       .card-body { padding: 4px 10px 12px; gap: 7px; }
       .model { font-size: 0.9rem; }
+      .spec-pill { font-size: 0.69rem; padding: 3px 7px; }
       .price { font-size: 1.12rem; }
       .btn-wa { font-size: 0.78rem; padding: 9px 8px; gap: 5px; }
       .btn-wa svg { width: 14px; height: 14px; }
     }
   </style>
 </head>
-<body>
+<body id="top">
   <header class="hero">
     <div class="hero-inner">
       <div class="hero-pill">⚡ Equipos Nuevos · Entrega Rápida · Garantía</div>
@@ -379,7 +418,7 @@ layout: null
       <div class="toolbar">
         <div class="search-wrap">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-          <input id="catSearch" class="search-box" type="search" placeholder="Buscar por marca, modelo o memoria (ej. 128GB)...">
+          <input id="catSearch" class="search-box" type="search" placeholder="Buscar por marca, modelo o memoria (ej. 128 GB)...">
         </div>
         <select id="sortSelect" class="sort-select" aria-label="Ordenar productos">
           <option value="default">Ordenar: Por marca</option>
@@ -402,7 +441,7 @@ layout: null
 
     <div class="grid" id="catalogGrid">
       
-        <article class="card" data-index="0" data-brand="Alcatel" data-price="113.08" data-search="alcatel alcatel 3 (3+6+64gb)">
+        <article class="card" data-index="0" data-brand="Alcatel" data-price="113.08" data-search="alcatel alcatel 3 (3+6+64gb) 3 gb (+6 gb virtual) · 64 gb">
           <div class="card-top">
             <span class="badge" style="background:#eef2ff;color:#4338ca;">Alcatel</span>
             <span class="stock-dot">Disponible</span>
@@ -411,7 +450,7 @@ layout: null
           <div class="card-body">
             <h3 class="model">Alcatel 3</h3>
             <div class="specs-row">
-              <span class="spec-pill">3+6+64GB</span>
+              <span class="spec-pill">3 GB (+6 GB virtual) · 64 GB</span>
               <span class="spec-pill muted">Varios colores</span>
             </div>
             <div class="price-row">
@@ -426,7 +465,7 @@ layout: null
             </a>
           </div>
         </article>
-        <article class="card" data-index="1" data-brand="BLU" data-price="111.68" data-search="blu blu k2 (4+4+64)">
+        <article class="card" data-index="1" data-brand="BLU" data-price="111.68" data-search="blu blu k2 (4+4+64) 4 gb (+4 gb virtual) · 64 gb">
           <div class="card-top">
             <span class="badge" style="background:#ecfeff;color:#0e7490;">BLU</span>
             <span class="stock-dot">Disponible</span>
@@ -435,7 +474,7 @@ layout: null
           <div class="card-body">
             <h3 class="model">BLU K2</h3>
             <div class="specs-row">
-              <span class="spec-pill">4+4+64</span>
+              <span class="spec-pill">4 GB (+4 GB virtual) · 64 GB</span>
               <span class="spec-pill muted">Varios colores</span>
             </div>
             <div class="price-row">
@@ -450,7 +489,7 @@ layout: null
             </a>
           </div>
         </article>
-        <article class="card" data-index="2" data-brand="CLOVERTEK" data-price="132.49" data-search="clovertek clovertek t12 (3+32gb)">
+        <article class="card" data-index="2" data-brand="CLOVERTEK" data-price="132.49" data-search="clovertek clovertek t12 (3+32gb) 3 gb · 32 gb">
           <div class="card-top">
             <span class="badge" style="background:#f8fafc;color:#334155;">CLOVERTEK</span>
             <span class="stock-dot">Disponible</span>
@@ -459,7 +498,7 @@ layout: null
           <div class="card-body">
             <h3 class="model">CLOVERTEK T12</h3>
             <div class="specs-row">
-              <span class="spec-pill">3+32Gb</span>
+              <span class="spec-pill">3 GB · 32 GB</span>
               <span class="spec-pill muted">Varios colores</span>
             </div>
             <div class="price-row">
@@ -474,7 +513,7 @@ layout: null
             </a>
           </div>
         </article>
-        <article class="card" data-index="3" data-brand="HOTWAV" data-price="121.26" data-search="hotwav hotwav note 12 (6+128gb)">
+        <article class="card" data-index="3" data-brand="HOTWAV" data-price="121.26" data-search="hotwav hotwav note 12 (6+128gb) 6 gb · 128 gb">
           <div class="card-top">
             <span class="badge" style="background:#fefce8;color:#a16207;">HOTWAV</span>
             <span class="stock-dot">Disponible</span>
@@ -483,7 +522,7 @@ layout: null
           <div class="card-body">
             <h3 class="model">HOTWAV Note 12</h3>
             <div class="specs-row">
-              <span class="spec-pill">6+128Gb</span>
+              <span class="spec-pill">6 GB · 128 GB</span>
               <span class="spec-pill muted">Varios colores</span>
             </div>
             <div class="price-row">
@@ -498,7 +537,7 @@ layout: null
             </a>
           </div>
         </article>
-        <article class="card" data-index="4" data-brand="HOTWAV" data-price="140.00" data-search="hotwav hotwav pad 15 pro (3+64gb)">
+        <article class="card" data-index="4" data-brand="HOTWAV" data-price="140.00" data-search="hotwav hotwav pad 15 pro (3+64gb) 3 gb · 64 gb">
           <div class="card-top">
             <span class="badge" style="background:#fefce8;color:#a16207;">HOTWAV</span>
             <span class="stock-dot">Disponible</span>
@@ -507,7 +546,7 @@ layout: null
           <div class="card-body">
             <h3 class="model">Hotwav Pad 15 Pro</h3>
             <div class="specs-row">
-              <span class="spec-pill">3+64Gb</span>
+              <span class="spec-pill">3 GB · 64 GB</span>
               <span class="spec-pill muted">Varios colores</span>
             </div>
             <div class="price-row">
@@ -522,7 +561,7 @@ layout: null
             </a>
           </div>
         </article>
-        <article class="card" data-index="5" data-brand="HOTWAV" data-price="140.71" data-search="hotwav hotwav pad 17 pro (3+64gb)">
+        <article class="card" data-index="5" data-brand="HOTWAV" data-price="140.71" data-search="hotwav hotwav pad 17 pro (3+64gb) 3 gb · 64 gb">
           <div class="card-top">
             <span class="badge" style="background:#fefce8;color:#a16207;">HOTWAV</span>
             <span class="stock-dot">Disponible</span>
@@ -531,7 +570,7 @@ layout: null
           <div class="card-body">
             <h3 class="model">Hotwav Pad 17 Pro</h3>
             <div class="specs-row">
-              <span class="spec-pill">3+64Gb</span>
+              <span class="spec-pill">3 GB · 64 GB</span>
               <span class="spec-pill muted">Varios colores</span>
             </div>
             <div class="price-row">
@@ -546,7 +585,7 @@ layout: null
             </a>
           </div>
         </article>
-        <article class="card" data-index="6" data-brand="INVENS" data-price="106.49" data-search="invens invens air 1 (4+64gb)">
+        <article class="card" data-index="6" data-brand="INVENS" data-price="106.49" data-search="invens invens air 1 (4+64gb) 4 gb · 64 gb">
           <div class="card-top">
             <span class="badge" style="background:#f5f3ff;color:#6d28d9;">INVENS</span>
             <span class="stock-dot">Disponible</span>
@@ -555,7 +594,7 @@ layout: null
           <div class="card-body">
             <h3 class="model">INVENS Air 1</h3>
             <div class="specs-row">
-              <span class="spec-pill">4+64Gb</span>
+              <span class="spec-pill">4 GB · 64 GB</span>
               <span class="spec-pill muted">Varios colores</span>
             </div>
             <div class="price-row">
@@ -570,7 +609,7 @@ layout: null
             </a>
           </div>
         </article>
-        <article class="card" data-index="7" data-brand="INVENS" data-price="120.77" data-search="invens invens air 1 (4+128gb)">
+        <article class="card" data-index="7" data-brand="INVENS" data-price="120.77" data-search="invens invens air 1 (4+128gb) 4 gb · 128 gb">
           <div class="card-top">
             <span class="badge" style="background:#f5f3ff;color:#6d28d9;">INVENS</span>
             <span class="stock-dot">Disponible</span>
@@ -579,7 +618,7 @@ layout: null
           <div class="card-body">
             <h3 class="model">INVENS Air 1</h3>
             <div class="specs-row">
-              <span class="spec-pill">4+128Gb</span>
+              <span class="spec-pill">4 GB · 128 GB</span>
               <span class="spec-pill muted">Varios colores</span>
             </div>
             <div class="price-row">
@@ -594,7 +633,7 @@ layout: null
             </a>
           </div>
         </article>
-        <article class="card" data-index="8" data-brand="INVENS" data-price="132.20" data-search="invens invens ultra s26 (4+128gb)">
+        <article class="card" data-index="8" data-brand="INVENS" data-price="132.20" data-search="invens invens ultra s26 (4+128gb) 4 gb · 128 gb">
           <div class="card-top">
             <span class="badge" style="background:#f5f3ff;color:#6d28d9;">INVENS</span>
             <span class="stock-dot">Disponible</span>
@@ -603,7 +642,7 @@ layout: null
           <div class="card-body">
             <h3 class="model">INVENS Ultra S26</h3>
             <div class="specs-row">
-              <span class="spec-pill">4+128Gb</span>
+              <span class="spec-pill">4 GB · 128 GB</span>
               <span class="spec-pill muted">Varios colores</span>
             </div>
             <div class="price-row">
@@ -618,7 +657,7 @@ layout: null
             </a>
           </div>
         </article>
-        <article class="card" data-index="9" data-brand="Motorola" data-price="147.94" data-search="motorola moto g06 (4+64gb)">
+        <article class="card" data-index="9" data-brand="Motorola" data-price="147.94" data-search="motorola moto g06 (4+64gb) 4 gb · 64 gb">
           <div class="card-top">
             <span class="badge" style="background:#eff6ff;color:#1e40af;">Motorola</span>
             <span class="stock-dot">Disponible</span>
@@ -627,7 +666,7 @@ layout: null
           <div class="card-body">
             <h3 class="model">Moto G06</h3>
             <div class="specs-row">
-              <span class="spec-pill">4+64GB</span>
+              <span class="spec-pill">4 GB · 64 GB</span>
               <span class="spec-pill muted">Varios colores</span>
             </div>
             <div class="price-row">
@@ -642,7 +681,7 @@ layout: null
             </a>
           </div>
         </article>
-        <article class="card" data-index="10" data-brand="SKY" data-price="122.71" data-search="sky sky t10 elite (4+32gb)">
+        <article class="card" data-index="10" data-brand="SKY" data-price="122.71" data-search="sky sky t10 elite (4+32gb) 4 gb · 32 gb">
           <div class="card-top">
             <span class="badge" style="background:#f0fdfa;color:#0f766e;">SKY</span>
             <span class="stock-dot">Disponible</span>
@@ -651,7 +690,7 @@ layout: null
           <div class="card-body">
             <h3 class="model">SKY T10 Elite</h3>
             <div class="specs-row">
-              <span class="spec-pill">4+32Gb</span>
+              <span class="spec-pill">4 GB · 32 GB</span>
               <span class="spec-pill muted">Varios colores</span>
             </div>
             <div class="price-row">
@@ -666,7 +705,7 @@ layout: null
             </a>
           </div>
         </article>
-        <article class="card" data-index="11" data-brand="Samsung" data-price="149.99" data-search="samsung galaxy a06 (4+128)">
+        <article class="card" data-index="11" data-brand="Samsung" data-price="149.99" data-search="samsung galaxy a06 (4+128) 4 gb · 128 gb">
           <div class="card-top">
             <span class="badge" style="background:#eff6ff;color:#1d4ed8;">Samsung</span>
             <span class="stock-dot">Disponible</span>
@@ -675,7 +714,7 @@ layout: null
           <div class="card-body">
             <h3 class="model">Galaxy A06</h3>
             <div class="specs-row">
-              <span class="spec-pill">4+128</span>
+              <span class="spec-pill">4 GB · 128 GB</span>
               <span class="spec-pill muted">Varios colores</span>
             </div>
             <div class="price-row">
@@ -690,7 +729,7 @@ layout: null
             </a>
           </div>
         </article>
-        <article class="card" data-index="12" data-brand="Samsung" data-price="150.32" data-search="samsung galaxy a07 (4+64gb)">
+        <article class="card" data-index="12" data-brand="Samsung" data-price="150.32" data-search="samsung galaxy a07 (4+64gb) 4 gb · 64 gb">
           <div class="card-top">
             <span class="badge" style="background:#eff6ff;color:#1d4ed8;">Samsung</span>
             <span class="stock-dot">Disponible</span>
@@ -699,7 +738,7 @@ layout: null
           <div class="card-body">
             <h3 class="model">Galaxy A07</h3>
             <div class="specs-row">
-              <span class="spec-pill">4+64Gb</span>
+              <span class="spec-pill">4 GB · 64 GB</span>
               <span class="spec-pill muted">Varios colores</span>
             </div>
             <div class="price-row">
@@ -714,7 +753,7 @@ layout: null
             </a>
           </div>
         </article>
-        <article class="card" data-index="13" data-brand="Samsung" data-price="158.61" data-search="samsung galaxy a07s (4+64gb)">
+        <article class="card" data-index="13" data-brand="Samsung" data-price="158.61" data-search="samsung galaxy a07s (4+64gb) 4 gb · 64 gb">
           <div class="card-top">
             <span class="badge" style="background:#eff6ff;color:#1d4ed8;">Samsung</span>
             <span class="stock-dot">Disponible</span>
@@ -723,7 +762,7 @@ layout: null
           <div class="card-body">
             <h3 class="model">Galaxy A07s</h3>
             <div class="specs-row">
-              <span class="spec-pill">4+64Gb</span>
+              <span class="spec-pill">4 GB · 64 GB</span>
               <span class="spec-pill muted">Varios colores</span>
             </div>
             <div class="price-row">
@@ -738,7 +777,7 @@ layout: null
             </a>
           </div>
         </article>
-        <article class="card" data-index="14" data-brand="Samsung" data-price="436.59" data-search="samsung galaxy a37 5g (8+256gb)">
+        <article class="card" data-index="14" data-brand="Samsung" data-price="436.59" data-search="samsung galaxy a37 5g (8+256gb) 8 gb · 256 gb">
           <div class="card-top">
             <span class="badge" style="background:#eff6ff;color:#1d4ed8;">Samsung</span>
             <span class="stock-dot">Disponible</span>
@@ -747,7 +786,7 @@ layout: null
           <div class="card-body">
             <h3 class="model">Galaxy A37 5G</h3>
             <div class="specs-row">
-              <span class="spec-pill">8+256GB</span>
+              <span class="spec-pill">8 GB · 256 GB</span>
               <span class="spec-pill muted">Varios colores</span>
             </div>
             <div class="price-row">
@@ -762,7 +801,7 @@ layout: null
             </a>
           </div>
         </article>
-        <article class="card" data-index="15" data-brand="TCL" data-price="132.51" data-search="tcl tcl 605 (4+8+128gb)">
+        <article class="card" data-index="15" data-brand="TCL" data-price="132.51" data-search="tcl tcl 605 (4+8+128gb) 4 gb (+8 gb virtual) · 128 gb">
           <div class="card-top">
             <span class="badge" style="background:#fef2f2;color:#b91c1c;">TCL</span>
             <span class="stock-dot">Disponible</span>
@@ -771,7 +810,7 @@ layout: null
           <div class="card-body">
             <h3 class="model">TCL 605</h3>
             <div class="specs-row">
-              <span class="spec-pill">4+8+128GB</span>
+              <span class="spec-pill">4 GB (+8 GB virtual) · 128 GB</span>
               <span class="spec-pill muted">Varios colores</span>
             </div>
             <div class="price-row">
@@ -786,7 +825,7 @@ layout: null
             </a>
           </div>
         </article>
-        <article class="card" data-index="16" data-brand="TECNO" data-price="144.64" data-search="tecno tecno spark go 3 (4+64gb)">
+        <article class="card" data-index="16" data-brand="TECNO" data-price="144.64" data-search="tecno tecno spark go 3 (4+64gb) 4 gb · 64 gb">
           <div class="card-top">
             <span class="badge" style="background:#f0f9ff;color:#0369a1;">TECNO</span>
             <span class="stock-dot">Disponible</span>
@@ -795,7 +834,7 @@ layout: null
           <div class="card-body">
             <h3 class="model">TECNO Spark Go 3</h3>
             <div class="specs-row">
-              <span class="spec-pill">4+64GB</span>
+              <span class="spec-pill">4 GB · 64 GB</span>
               <span class="spec-pill muted">Varios colores</span>
             </div>
             <div class="price-row">
@@ -810,7 +849,7 @@ layout: null
             </a>
           </div>
         </article>
-        <article class="card" data-index="17" data-brand="Xiaomi / Redmi / POCO" data-price="143.40" data-search="xiaomi / redmi / poco redmi a7 pro (4+64)">
+        <article class="card" data-index="17" data-brand="Xiaomi / Redmi / POCO" data-price="143.40" data-search="xiaomi / redmi / poco redmi a7 pro (4+64) 4 gb · 64 gb">
           <div class="card-top">
             <span class="badge" style="background:#fff7ed;color:#c2410c;">Xiaomi / Redmi / POCO</span>
             <span class="stock-dot">Disponible</span>
@@ -819,7 +858,7 @@ layout: null
           <div class="card-body">
             <h3 class="model">Redmi A7 Pro</h3>
             <div class="specs-row">
-              <span class="spec-pill">4+64</span>
+              <span class="spec-pill">4 GB · 64 GB</span>
               <span class="spec-pill muted">Varios colores</span>
             </div>
             <div class="price-row">
@@ -834,7 +873,7 @@ layout: null
             </a>
           </div>
         </article>
-        <article class="card" data-index="18" data-brand="Xiaomi / Redmi / POCO" data-price="150.94" data-search="xiaomi / redmi / poco poco c81x (3+64gb)">
+        <article class="card" data-index="18" data-brand="Xiaomi / Redmi / POCO" data-price="150.94" data-search="xiaomi / redmi / poco poco c81x (3+64gb) 3 gb · 64 gb">
           <div class="card-top">
             <span class="badge" style="background:#fff7ed;color:#c2410c;">Xiaomi / Redmi / POCO</span>
             <span class="stock-dot">Disponible</span>
@@ -843,7 +882,7 @@ layout: null
           <div class="card-body">
             <h3 class="model">Poco C81X</h3>
             <div class="specs-row">
-              <span class="spec-pill">3+64Gb</span>
+              <span class="spec-pill">3 GB · 64 GB</span>
               <span class="spec-pill muted">Varios colores</span>
             </div>
             <div class="price-row">
@@ -858,7 +897,7 @@ layout: null
             </a>
           </div>
         </article>
-        <article class="card" data-index="19" data-brand="iTel" data-price="97.92" data-search="itel itel acity a100c">
+        <article class="card" data-index="19" data-brand="iTel" data-price="97.92" data-search="itel itel acity a100c edición estándar">
           <div class="card-top">
             <span class="badge" style="background:#fff1f2;color:#be123c;">iTel</span>
             <span class="stock-dot">Disponible</span>
@@ -890,14 +929,33 @@ layout: null
     </div>
   </main>
 
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <h4>Atención y Pedidos</h4>
+          <p>Atención por WhatsApp: Lun – Sáb · 9:00 AM – 7:00 PM<br>Respuesta directa por WhatsApp sin intermediarios.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Entrega y Disponibilidad</h4>
+          <p>Coordinación de entrega directa y confirmación de colores al momento del pedido.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Garantía y Soporte</h4>
+          <p>Equipos verificados · Consulta condiciones de garantía antes de confirmar tu compra.</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>Catálogo de Dispositivos Móviles · Precios expresados en USD</span>
+        <a class="back-top" href="#top">↑ Volver arriba</a>
+      </div>
+    </div>
+  </footer>
+
   <a class="fab-wa" href="https://wa.me/5352725002?text=Hola%2C%20quisiera%20consultar%20disponibilidad%20de%20equipos%20del%20cat%C3%A1logo." target="_blank" rel="noopener">
     <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.15 1.6 5.96L0 24l6.31-1.65a11.87 11.87 0 0 0 5.75 1.47h.01c6.56 0 11.9-5.34 11.9-11.9 0-3.18-1.24-6.17-3.45-8.44ZM12.07 21.8h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.85 9.85 0 0 1-1.51-5.27c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.13 1.03 7 2.9a9.83 9.83 0 0 1 2.89 7c0 5.46-4.44 9.89-9.9 9.89Zm5.43-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.25-.46-2.39-1.47-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.21 3.07.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35Z"/></svg>
     <span>Consultar por WhatsApp</span>
   </a>
-
-  <footer>
-    Catálogo actualizado automáticamente · Colores sujetos a disponibilidad al momento de confirmar tu pedido.
-  </footer>
 
   <script>
     (function() {
