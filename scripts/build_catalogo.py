@@ -7,8 +7,8 @@ from bs4 import BeautifulSoup
 WHATSAPP_NUMBER = "5352725002"
 MARGEN_GANANCIA = 0.0
 BASE_URL = "https://expresssolutions.com/categoria-producto/celulares/"
-IMG_DIR = "../assets/img"
-OUTPUT_MD = "../index.md"
+IMG_DIR = "./assets/img"
+OUTPUT_MD = "./index.md"
 
 os.makedirs(IMG_DIR, exist_ok=True)
 
