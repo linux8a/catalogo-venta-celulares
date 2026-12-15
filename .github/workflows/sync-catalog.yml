@@ -24,7 +24,7 @@ jobs:
         run: pip install requests beautifulsoup4
 
       - name: Ejecutar sincronización y limpieza
-        run: python scripts/build_catalog.py
+        run: python scripts/build_catalogo.py
 
       - name: Publicar cambios en GitHub Pages
         run: |
