@@ -1,6 +1,6 @@
 ---
-layout: default
-title: Catálogo de Dispositivos Móviles
+# layout: default
+# title: Catálogo de Dispositivos Móviles
 ---
 
 <style>
