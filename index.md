@@ -431,7 +431,7 @@ layout: null
 
   <main class="main-wrap">
     <div class="chips-bar" id="brandChips">
-      <button class="chip active" data-brand="ALL">Todos <span class="cnt">20</span></button><button class="chip" data-brand="Alcatel">Alcatel <span class="cnt">1</span></button><button class="chip" data-brand="BLU">BLU <span class="cnt">1</span></button><button class="chip" data-brand="CLOVERTEK">CLOVERTEK <span class="cnt">1</span></button><button class="chip" data-brand="HOTWAV">HOTWAV <span class="cnt">3</span></button><button class="chip" data-brand="INVENS">INVENS <span class="cnt">3</span></button><button class="chip" data-brand="Motorola">Motorola <span class="cnt">1</span></button><button class="chip" data-brand="SKY">SKY <span class="cnt">1</span></button><button class="chip" data-brand="Samsung">Samsung <span class="cnt">4</span></button><button class="chip" data-brand="TCL">TCL <span class="cnt">1</span></button><button class="chip" data-brand="TECNO">TECNO <span class="cnt">1</span></button><button class="chip" data-brand="Xiaomi / Redmi / POCO">Xiaomi / Redmi / POCO <span class="cnt">2</span></button><button class="chip" data-brand="iTel">iTel <span class="cnt">1</span></button>
+      <button class="chip active" data-brand="ALL">Todos <span class="cnt">20</span></button><button class="chip" data-brand="Alcatel">Alcatel <span class="cnt">1</span></button><button class="chip" data-brand="CLOVERTEK">CLOVERTEK <span class="cnt">1</span></button><button class="chip" data-brand="HOTWAV">HOTWAV <span class="cnt">4</span></button><button class="chip" data-brand="INVENS">INVENS <span class="cnt">3</span></button><button class="chip" data-brand="Motorola">Motorola <span class="cnt">1</span></button><button class="chip" data-brand="SKY">SKY <span class="cnt">1</span></button><button class="chip" data-brand="Samsung">Samsung <span class="cnt">4</span></button><button class="chip" data-brand="TCL">TCL <span class="cnt">1</span></button><button class="chip" data-brand="TECNO">TECNO <span class="cnt">1</span></button><button class="chip" data-brand="Xiaomi / Redmi / POCO">Xiaomi / Redmi / POCO <span class="cnt">2</span></button><button class="chip" data-brand="iTel">iTel <span class="cnt">1</span></button>
     </div>
 
     <div class="results-meta">
@@ -465,31 +465,7 @@ layout: null
             </a>
           </div>
         </article>
-        <article class="card" data-index="1" data-brand="BLU" data-price="111.68" data-search="blu blu k2 (4+4+64) 4 gb (+4 gb virtual) · 64 gb">
-          <div class="card-top">
-            <span class="badge" style="background:#ecfeff;color:#0e7490;">BLU</span>
-            <span class="stock-dot">Disponible</span>
-          </div>
-          <div class="card-media"><img src="./assets/img/blu-k2-4-4-64.png" alt="BLU K2" loading="lazy"></div>
-          <div class="card-body">
-            <h3 class="model">BLU K2</h3>
-            <div class="specs-row">
-              <span class="spec-pill">4 GB (+4 GB virtual) · 64 GB</span>
-              <span class="spec-pill muted">Varios colores</span>
-            </div>
-            <div class="price-row">
-              <div>
-                <span class="price-label">Precio</span>
-                <div class="price">$111.68 <small>USD</small></div>
-              </div>
-            </div>
-            <a class="btn-wa" href="https://wa.me/5352725002?text=Hola%2C%20me%20interesa%20el%20BLU%20K2%20%284%2B4%2B64%29%20%28%24111.68%29.%20%C2%BFQu%C3%A9%20colores%20tienes%20disponibles%3F" target="_blank" rel="noopener">
-              <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.15 1.6 5.96L0 24l6.31-1.65a11.87 11.87 0 0 0 5.75 1.47h.01c6.56 0 11.9-5.34 11.9-11.9 0-3.18-1.24-6.17-3.45-8.44ZM12.07 21.8h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.85 9.85 0 0 1-1.51-5.27c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.13 1.03 7 2.9a9.83 9.83 0 0 1 2.89 7c0 5.46-4.44 9.89-9.9 9.89Zm5.43-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.25-.46-2.39-1.47-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.21 3.07.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35Z"/></svg>
-              <span>Pedir por WhatsApp</span>
-            </a>
-          </div>
-        </article>
-        <article class="card" data-index="2" data-brand="CLOVERTEK" data-price="132.49" data-search="clovertek clovertek t12 (3+32gb) 3 gb · 32 gb">
+        <article class="card" data-index="1" data-brand="CLOVERTEK" data-price="132.49" data-search="clovertek clovertek t12 (3+32gb) 3 gb · 32 gb">
           <div class="card-top">
             <span class="badge" style="background:#f8fafc;color:#334155;">CLOVERTEK</span>
             <span class="stock-dot">Disponible</span>
@@ -508,6 +484,30 @@ layout: null
               </div>
             </div>
             <a class="btn-wa" href="https://wa.me/5352725002?text=Hola%2C%20me%20interesa%20el%20CLOVERTEK%20T12%20%283%2B32Gb%29%20%28%24132.49%29.%20%C2%BFQu%C3%A9%20colores%20tienes%20disponibles%3F" target="_blank" rel="noopener">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.15 1.6 5.96L0 24l6.31-1.65a11.87 11.87 0 0 0 5.75 1.47h.01c6.56 0 11.9-5.34 11.9-11.9 0-3.18-1.24-6.17-3.45-8.44ZM12.07 21.8h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.85 9.85 0 0 1-1.51-5.27c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.13 1.03 7 2.9a9.83 9.83 0 0 1 2.89 7c0 5.46-4.44 9.89-9.9 9.89Zm5.43-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.25-.46-2.39-1.47-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.21 3.07.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35Z"/></svg>
+              <span>Pedir por WhatsApp</span>
+            </a>
+          </div>
+        </article>
+        <article class="card" data-index="2" data-brand="HOTWAV" data-price="105.49" data-search="hotwav hotwav note 16 (4+64gb) 4 gb · 64 gb">
+          <div class="card-top">
+            <span class="badge" style="background:#fefce8;color:#a16207;">HOTWAV</span>
+            <span class="stock-dot">Disponible</span>
+          </div>
+          <div class="card-media"><div class="no-img">📱</div></div>
+          <div class="card-body">
+            <h3 class="model">HOTWAV Note 16</h3>
+            <div class="specs-row">
+              <span class="spec-pill">4 GB · 64 GB</span>
+              <span class="spec-pill muted">Varios colores</span>
+            </div>
+            <div class="price-row">
+              <div>
+                <span class="price-label">Precio</span>
+                <div class="price">$105.49 <small>USD</small></div>
+              </div>
+            </div>
+            <a class="btn-wa" href="https://wa.me/5352725002?text=Hola%2C%20me%20interesa%20el%20HOTWAV%20Note%2016%20%284%2B64Gb%29%20%28%24105.49%29.%20%C2%BFQu%C3%A9%20colores%20tienes%20disponibles%3F" target="_blank" rel="noopener">
               <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.15 1.6 5.96L0 24l6.31-1.65a11.87 11.87 0 0 0 5.75 1.47h.01c6.56 0 11.9-5.34 11.9-11.9 0-3.18-1.24-6.17-3.45-8.44ZM12.07 21.8h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.85 9.85 0 0 1-1.51-5.27c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.13 1.03 7 2.9a9.83 9.83 0 0 1 2.89 7c0 5.46-4.44 9.89-9.9 9.89Zm5.43-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.25-.46-2.39-1.47-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.21 3.07.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35Z"/></svg>
               <span>Pedir por WhatsApp</span>
             </a>
