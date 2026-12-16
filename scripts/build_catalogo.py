@@ -1,16 +1,14 @@
 from pathlib import Path
-from jinja2 import Environment, FileSystemLoader, select_autoescape
+import urllib.parse
+from jinja2 import Environment, FileSystemLoader, TemplateNotFound, select_autoescape
 
 TEMPLATE_DIR = Path(__file__).resolve().parent.parent / "templates"
 TEMPLATE_NAME = "index.md.j2"
 
 
 def generate_modern_site(products: list[dict]) -> None:
-    env = Environment(
-        loader=FileSystemLoader(str(TEMPLATE_DIR)),
-        autoescape=select_autoescape(enabled_extensions=("html", "j2"), default_for_string=True),
-    )
-    template = env.get_template(TEMPLATE_NAME)
+    out_path = Path(OUTPUT_MD)
+    out_path.parent.mkdir(parents=True, exist_ok=True)
 
     brand_names = sorted({p["brand"] for p in products})
     brands = [
@@ -42,16 +40,24 @@ def generate_modern_site(products: list[dict]) -> None:
         f"{urllib.parse.quote('Hola, quisiera consultar disponibilidad de equipos del catálogo.')}"
     )
 
-    rendered = template.render(
-        store_tagline=STORE_TAGLINE,
-        store_hours=STORE_HOURS,
-        delivery_info=DELIVERY_INFO,
-        warranty_info=WARRANTY_INFO,
-        brands=brands,
-        products=enriched,
-        wa_icon=wa_icon,
-        general_wa=general_wa,
-    )
+    try:
+        env = Environment(
+            loader=FileSystemLoader(str(TEMPLATE_DIR)),
+            autoescape=select_autoescape(enabled_extensions=("html", "j2"), default_for_string=True),
+        )
+        template = env.get_template(TEMPLATE_NAME)
+        rendered = template.render(
+            store_tagline=STORE_TAGLINE,
+            store_hours=STORE_HOURS,
+            delivery_info=DELIVERY_INFO,
+            warranty_info=WARRANTY_INFO,
+            brands=brands,
+            products=enriched,
+            wa_icon=wa_icon,
+            general_wa=general_wa,
+        ).strip() + "\n"
+    except TemplateNotFound:
+        # Respaldo mínimo si falta la plantilla para no romper el flujo
+        rendered = "---\nlayout: null\n---\n<h1>Catálogo de Dispositivos Móviles</h1>\n"
 
-    with open(OUTPUT_MD, "w", encoding="utf-8") as f:
-        f.write(rendered.strip() + "\n")
+    out_path.write_text(rendered, encoding="utf-8")
