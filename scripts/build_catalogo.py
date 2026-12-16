@@ -1,17 +1,236 @@
+import html
+import os
 from pathlib import Path
+import re
 import urllib.parse
+from bs4 import BeautifulSoup
 from jinja2 import Environment, FileSystemLoader, TemplateNotFound, select_autoescape
+import requests
+
+WHATSAPP_NUMBER = "5352725002"
+MARGEN_GANANCIA = 0.0
+BASE_URL = "https://expresssolutions.com/categoria-producto/celulares/"
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
+IMG_DIR = REPO_ROOT / "assets" / "img"
 TEMPLATE_DIR = REPO_ROOT / "templates"
 TEMPLATE_NAME = "index.md.j2"
 OUTPUT_MD = REPO_ROOT / "index.md"
 
+STORE_TAGLINE = "Catálogo de Dispositivos Móviles"
+STORE_HOURS = "Atención por WhatsApp: Lun – Sáb · 9:00 AM – 7:00 PM"
+DELIVERY_INFO = "Coordinación de entrega directa y confirmación de colores al momento del pedido"
+WARRANTY_INFO = "Equipos verificados · Consulta condiciones de garantía antes de confirmar tu compra"
+
+BRAND_MAP = [
+    ("Samsung", ["galaxy", "samsung"]),
+    ("Xiaomi / Redmi / POCO", ["redmi", "poco", "xiaomi"]),
+    ("HOTWAV", ["hotwav"]),
+    ("Cubot", ["cubot"]),
+    ("Alcatel", ["alcatel"]),
+    ("INVENS", ["invens"]),
+    ("BLU", ["blu"]),
+    ("Motorola", ["moto", "motorola"]),
+    ("TCL", ["tcl"]),
+    ("TECNO", ["tecno", "spark"]),
+    ("iTel", ["itel"]),
+    ("SKY", ["sky"]),
+    ("CLOVERTEK", ["clovertek"]),
+]
+
+BRAND_COLORS = {
+    "Samsung": ("#eff6ff", "#1d4ed8"),
+    "Xiaomi / Redmi / POCO": ("#fff7ed", "#c2410c"),
+    "HOTWAV": ("#fefce8", "#a16207"),
+    "Cubot": ("#f0fdf4", "#15803d"),
+    "Alcatel": ("#eef2ff", "#4338ca"),
+    "INVENS": ("#f5f3ff", "#6d28d9"),
+    "BLU": ("#ecfeff", "#0e7490"),
+    "Motorola": ("#eff6ff", "#1e40af"),
+    "TCL": ("#fef2f2", "#b91c1c"),
+    "TECNO": ("#f0f9ff", "#0369a1"),
+    "iTel": ("#fff1f2", "#be123c"),
+    "SKY": ("#f0fdfa", "#0f766e"),
+    "CLOVERTEK": ("#f8fafc", "#334155"),
+}
+
+
+def detect_brand(title: str) -> str:
+    low = title.lower()
+    for brand, keywords in BRAND_MAP:
+        if any(k in low for k in keywords):
+            return brand
+    return "Otras Marcas"
+
+
+def slugify(text: str) -> str:
+    return re.sub(r"[^a-zA-Z0-9]+", "-", text.lower()).strip("-")
+
+
+def sanitize_text(text: str) -> str:
+    cleaned = re.sub(r"express\s*solutions?", "", text, flags=re.IGNORECASE)
+    return re.sub(r"\s+", " ", cleaned).strip()
+
+
+def normalize_specs(raw_specs: str) -> str:
+    if not raw_specs:
+        return "Edición Estándar"
+    s = raw_specs.strip()
+    if s.lower() in {"edición estándar", "edicion estandar", "estándar", "estandar", "standard"}:
+        return "Edición Estándar"
+
+    virtual_ram = None
+    m_virt = re.search(r"\(\s*\+?\s*(\d+)\s*(?:gb)?\s*virtual\s*\)", s, flags=re.IGNORECASE)
+    if m_virt:
+        virtual_ram = f"+{m_virt.group(1)} GB virtual"
+        s_clean = re.sub(r"\(\s*\+?\s*(\d+)\s*(?:gb)?\s*virtual\s*\)", "", s, flags=re.IGNORECASE)
+    else:
+        s_clean = s
+
+    tokens = re.findall(r"(\d+)\s*(tb|gb)?", s_clean, flags=re.IGNORECASE)
+    if not tokens:
+        return re.sub(r"\s*gb\b", " GB", s, flags=re.IGNORECASE).strip()
+
+    parts = []
+    for num, unit in tokens:
+        u = (unit or "GB").upper()
+        if u not in {"GB", "TB"}:
+            u = "GB"
+        parts.append((int(num), u))
+
+    if len(parts) >= 3:
+        ram_val, ram_unit = parts[0]
+        virt_val, virt_unit = parts[1]
+        stor_val, stor_unit = parts[-1]
+        return f"{ram_val} {ram_unit} (+{virt_val} {virt_unit} virtual) · {stor_val} {stor_unit}"
+    if len(parts) == 2:
+        ram_val, ram_unit = parts[0]
+        stor_val, stor_unit = parts[1]
+        ram_str = f"{ram_val} {ram_unit}" + (f" ({virtual_ram})" if virtual_ram else "")
+        return f"{ram_str} · {stor_val} {stor_unit}"
+
+    val, u = parts[0]
+    return f"{val} {u}"
+
+
+def split_model_and_specs(raw_title: str) -> tuple[str, str]:
+    match = re.search(r"\(([^)]+)\)", raw_title)
+    if match:
+        raw_specs = match.group(1).strip()
+        clean_name = re.sub(r"\s*\([^)]+\)\s*", " ", raw_title).strip()
+        return clean_name, normalize_specs(raw_specs)
+    return raw_title, "Edición Estándar"
+
+
+def download_image(session: requests.Session, img_url: str, slug: str) -> str:
+    if not img_url or img_url.startswith("data:"):
+        return ""
+    IMG_DIR.mkdir(parents=True, exist_ok=True)
+    ext = os.path.splitext(urllib.parse.urlparse(img_url).path)[1].lower() or ".jpg"
+    if ext not in {".jpg", ".jpeg", ".png", ".webp"}:
+        ext = ".jpg"
+    local_path = IMG_DIR / f"{slug}{ext}"
+    try:
+        r = session.get(img_url, timeout=15)
+        if r.status_code == 200 and r.content:
+            local_path.write_bytes(r.content)
+            return f"./assets/img/{slug}{ext}"
+    except Exception:
+        pass
+    return f"./assets/img/{slug}{ext}" if local_path.exists() else ""
+
+
+def extract_price(item) -> float | None:
+    ins_amounts = item.select(".price ins .woocommerce-Price-amount, ins .amount")
+    candidates = ins_amounts if ins_amounts else item.select(".price .woocommerce-Price-amount, .amount")
+    for el in reversed(candidates):
+        txt = re.sub(r"[^\d.]", "", el.get_text())
+        if txt:
+            try:
+                val = float(txt)
+                if val > 0:
+                    return val
+            except ValueError:
+                continue
+    return None
+
+
+def scrape_catalog() -> list[dict]:
+    session = requests.Session()
+    headers = {
+        "User-Agent": (
+            "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
+            "AppleWebKit/537.36 (KHTML, like Gecko) "
+            "Chrome/131.0.0.0 Safari/537.36"
+        ),
+        "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+        "Accept-Language": "es-ES,es;q=0.9,en;q=0.8",
+        "Referer": BASE_URL,
+    }
+    products = []
+    seen = set()
+    page = 1
+
+    while page <= 10:
+        url = BASE_URL if page == 1 else f"{BASE_URL}page/{page}/"
+        resp = session.get(url, headers=headers, timeout=20, allow_redirects=True)
+        print(f"[Página {page}] GET {url} -> HTTP {resp.status_code}")
+        if resp.status_code != 200:
+            break
+
+        soup = BeautifulSoup(resp.text, "html.parser")
+        items = soup.select("ul.products li.product, li.product")
+        if not items:
+            break
+
+        added = 0
+        for item in items:
+            title_el = item.select_one(".woocommerce-loop-product__title") or item.select_one("h2, h3")
+            if not title_el:
+                continue
+
+            raw_title = sanitize_text(title_el.get_text())
+            base_price = extract_price(item)
+            if not raw_title or base_price is None:
+                continue
+
+            final_price = round(base_price * (1 + MARGEN_GANANCIA), 2)
+            key = f"{raw_title.lower()}|{final_price:.2f}"
+            if key in seen:
+                continue
+            seen.add(key)
+
+            slug = slugify(raw_title)
+            brand = detect_brand(raw_title)
+            model_name, specs = split_model_and_specs(raw_title)
+
+            img_el = item.select_one("img")
+            img_url = ""
+            if img_el:
+                img_url = img_el.get("data-lazy-src") or img_el.get("data-src") or img_el.get("src") or ""
+
+            local_img = download_image(session, img_url, slug)
+            products.append({
+                "brand": brand,
+                "full_title": raw_title,
+                "model": model_name,
+                "specs": specs,
+                "price": final_price,
+                "img": local_img,
+            })
+            added += 1
+
+        if added == 0:
+            break
+        page += 1
+
+    return products
 
 
 def generate_modern_site(products: list[dict]) -> None:
     out_path = Path(OUTPUT_MD)
     out_path.parent.mkdir(parents=True, exist_ok=True)
+    IMG_DIR.mkdir(parents=True, exist_ok=True)
 
     brand_names = sorted({p["brand"] for p in products})
     brands = [
@@ -60,7 +279,16 @@ def generate_modern_site(products: list[dict]) -> None:
             general_wa=general_wa,
         ).strip() + "\n"
     except TemplateNotFound:
-        # Respaldo mínimo si falta la plantilla para no romper el flujo
-        rendered = "---\nlayout: null\n---\n<h1>Catálogo de Dispositivos Móviles</h1>\n"
+        rendered = (
+            "---\nlayout: null\n---\n"
+            f"<h1>{html.escape(STORE_TAGLINE)}</h1>\n"
+            f"<p>Total de modelos: {len(enriched)}</p>\n"
+        )
 
     out_path.write_text(rendered, encoding="utf-8")
+    print(f"Escrito {out_path} con {len(enriched)} productos.")
+
+
+if __name__ == "__main__":
+    items = scrape_catalog()
+    generate_modern_site(items)
