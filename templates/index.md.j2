@@ -346,7 +346,7 @@ layout: null
       text-decoration: none;
       border-radius: 50%;
       box-shadow: 0 4px 14px rgba(22, 163, 74, 0.28);
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.25s ease;   /* ← transición de color */
 
       /* Entrada + Pulse */
       animation: 
@@ -356,6 +356,7 @@ layout: null
 
     .fab-wa:hover {
       transform: scale(1.08);
+      background-color: #15803d;
       box-shadow: 0 6px 18px rgba(22, 163, 74, 0.38);
       animation-play-state: paused; /* se detiene el pulse al pasar el mouse */
     }
