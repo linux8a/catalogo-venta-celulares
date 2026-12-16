@@ -2,8 +2,11 @@ from pathlib import Path
 import urllib.parse
 from jinja2 import Environment, FileSystemLoader, TemplateNotFound, select_autoescape
 
-TEMPLATE_DIR = Path(__file__).resolve().parent.parent / "templates"
+REPO_ROOT = Path(__file__).resolve().parent.parent
+TEMPLATE_DIR = REPO_ROOT / "templates"
 TEMPLATE_NAME = "index.md.j2"
+OUTPUT_MD = REPO_ROOT / "index.md"
+
 
 
 def generate_modern_site(products: list[dict]) -> None:
