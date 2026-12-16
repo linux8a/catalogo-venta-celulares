@@ -500,7 +500,7 @@ layout: null
         </div>
         <div class="card-media">
           
-          <div class="no-img">📱</div>
+          <img src="./assets/img/clovertek-t12-3-32gb.webp" alt="CLOVERTEK T12" loading="lazy">
           
         </div>
         <div class="card-body">
