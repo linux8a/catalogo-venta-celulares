@@ -333,20 +333,63 @@ layout: null
     }
     .fab-wa {
       position: fixed;
-      right: 18px;
-      bottom: 18px;
+      right: 16px;
+      bottom: 16px;
       z-index: 50;
       display: inline-flex;
       align-items: center;
-      gap: 8px;
+      justify-content: center;
+      width: 48px;
+      height: 48px;
       background: #16a34a;
       color: #fff;
       text-decoration: none;
-      font-weight: 700;
-      font-size: 0.88rem;
-      padding: 12px 16px;
-      border-radius: 999px;
-      box-shadow: 0 10px 25px rgba(22, 163, 74, 0.4);
+      border-radius: 50%;
+      box-shadow: 0 4px 14px rgba(22, 163, 74, 0.28);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+
+      /* Entrada + Pulse */
+      animation: 
+        fabEntrance 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.8s both,
+        fabPulse 2.8s ease-in-out 2s infinite;
+    }
+
+    .fab-wa:hover {
+      transform: scale(1.08);
+      box-shadow: 0 6px 18px rgba(22, 163, 74, 0.38);
+      animation-play-state: paused; /* se detiene el pulse al pasar el mouse */
+    }
+
+    /* Ocultamos el texto */
+    .fab-wa span {
+      display: none;
+    }
+
+    .fab-wa svg {
+      width: 22px;
+      height: 22px;
+    }
+
+    /* Animación de entrada */
+    @keyframes fabEntrance {
+      from {
+        opacity: 0;
+        transform: scale(0.4) translateY(24px);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+      }
+    }
+
+    /* Pulso suave */
+    @keyframes fabPulse {
+      0%, 100% {
+        box-shadow: 0 4px 14px rgba(22, 163, 74, 0.28);
+      }
+      50% {
+        box-shadow: 0 4px 22px rgba(22, 163, 74, 0.5);
+      }
     }
     .site-footer {
       background: #0f172a;
