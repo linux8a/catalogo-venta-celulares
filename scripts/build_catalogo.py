@@ -1,11 +1,15 @@
+#!/usr/bin/env python3
 import html
+import io
 import os
-from pathlib import Path
 import re
 import urllib.parse
+from pathlib import Path
+
+import requests
 from bs4 import BeautifulSoup
 from jinja2 import Environment, FileSystemLoader, TemplateNotFound, select_autoescape
-import requests
+from PIL import Image
 
 WHATSAPP_NUMBER = "5352725002"
 MARGEN_GANANCIA = 0.0
@@ -123,21 +127,53 @@ def split_model_and_specs(raw_title: str) -> tuple[str, str]:
 
 
 def download_image(session: requests.Session, img_url: str, slug: str) -> str:
+    """Descarga la imagen y la convierte automáticamente a WebP optimizado."""
     if not img_url or img_url.startswith("data:"):
         return ""
+
     IMG_DIR.mkdir(parents=True, exist_ok=True)
-    ext = os.path.splitext(urllib.parse.urlparse(img_url).path)[1].lower() or ".jpg"
-    if ext not in {".jpg", ".jpeg", ".png", ".webp"}:
-        ext = ".jpg"
-    local_path = IMG_DIR / f"{slug}{ext}"
+    local_path = IMG_DIR / f"{slug}.webp"
+
+    # Si ya existe un WebP válido, reutilizarlo
+    if local_path.exists() and local_path.stat().st_size > 2000:
+        return f"./assets/img/{slug}.webp"
+
     try:
         r = session.get(img_url, timeout=15)
-        if r.status_code == 200 and r.content:
-            local_path.write_bytes(r.content)
-            return f"./assets/img/{slug}{ext}"
-    except Exception:
-        pass
-    return f"./assets/img/{slug}{ext}" if local_path.exists() else ""
+        if r.status_code != 200 or not r.content:
+            return f"./assets/img/{slug}.webp" if local_path.exists() else ""
+
+        img = Image.open(io.BytesIO(r.content)).convert("RGB")
+
+        # Redimensionar si es muy grande
+        max_side = 600
+        if max(img.size) > max_side:
+            img.thumbnail((max_side, max_side), Image.Resampling.LANCZOS)
+
+        # Guardar como WebP optimizado
+        img.save(local_path, "WEBP", quality=82, method=6)
+
+        # Limpiar posibles versiones antiguas (png/jpg con o sin precio)
+        for old in IMG_DIR.glob(f"{slug}.*"):
+            if old.suffix.lower() in {".png", ".jpg", ".jpeg", ".gif"} and old != local_path:
+                try:
+                    old.unlink()
+                except Exception:
+                    pass
+
+        # También limpiar variantes con precio en el nombre
+        for old in IMG_DIR.glob(f"{slug}-*.*"):
+            if old.suffix.lower() in {".png", ".jpg", ".jpeg", ".webp", ".gif"} and old != local_path:
+                try:
+                    old.unlink()
+                except Exception:
+                    pass
+
+        return f"./assets/img/{slug}.webp"
+
+    except Exception as e:
+        print(f"[WARN] No se pudo procesar imagen {slug}: {e}")
+        return f"./assets/img/{slug}.webp" if local_path.exists() else ""
 
 
 def extract_price(item) -> float | None:
