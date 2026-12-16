@@ -471,7 +471,7 @@ layout: null
         </div>
         <div class="card-media">
           
-          <img src="./assets/img/alcatel-3-3-6-64gb.png" alt="Alcatel 3" loading="lazy">
+          <img src="./assets/img/alcatel-3-3-6-64gb.webp" alt="Alcatel 3" loading="lazy">
           
         </div>
         <div class="card-body">
@@ -500,7 +500,7 @@ layout: null
         </div>
         <div class="card-media">
           
-          <img src="./assets/img/clovertek-t12-3-32gb.png" alt="CLOVERTEK T12" loading="lazy">
+          <div class="no-img">📱</div>
           
         </div>
         <div class="card-body">
@@ -761,7 +761,7 @@ layout: null
         </div>
         <div class="card-media">
           
-          <img src="./assets/img/sky-t10-elite-4-32gb.png" alt="SKY T10 Elite" loading="lazy">
+          <img src="./assets/img/sky-t10-elite-4-32gb.webp" alt="SKY T10 Elite" loading="lazy">
           
         </div>
         <div class="card-body">
@@ -790,7 +790,7 @@ layout: null
         </div>
         <div class="card-media">
           
-          <img src="./assets/img/galaxy-a06-4-128.jpg" alt="Galaxy A06" loading="lazy">
+          <img src="./assets/img/galaxy-a06-4-128.webp" alt="Galaxy A06" loading="lazy">
           
         </div>
         <div class="card-body">
@@ -819,7 +819,7 @@ layout: null
         </div>
         <div class="card-media">
           
-          <img src="./assets/img/galaxy-a07-4-64gb.png" alt="Galaxy A07" loading="lazy">
+          <img src="./assets/img/galaxy-a07-4-64gb.webp" alt="Galaxy A07" loading="lazy">
           
         </div>
         <div class="card-body">
@@ -848,7 +848,7 @@ layout: null
         </div>
         <div class="card-media">
           
-          <img src="./assets/img/galaxy-a07s-4-64gb.png" alt="Galaxy A07s" loading="lazy">
+          <img src="./assets/img/galaxy-a07s-4-64gb.webp" alt="Galaxy A07s" loading="lazy">
           
         </div>
         <div class="card-body">
@@ -877,7 +877,7 @@ layout: null
         </div>
         <div class="card-media">
           
-          <img src="./assets/img/galaxy-a37-5g-8-256gb.png" alt="Galaxy A37 5G" loading="lazy">
+          <img src="./assets/img/galaxy-a37-5g-8-256gb.webp" alt="Galaxy A37 5G" loading="lazy">
           
         </div>
         <div class="card-body">
@@ -906,7 +906,7 @@ layout: null
         </div>
         <div class="card-media">
           
-          <img src="./assets/img/tcl-605-4-8-128gb.png" alt="TCL 605" loading="lazy">
+          <img src="./assets/img/tcl-605-4-8-128gb.webp" alt="TCL 605" loading="lazy">
           
         </div>
         <div class="card-body">
@@ -935,7 +935,7 @@ layout: null
         </div>
         <div class="card-media">
           
-          <img src="./assets/img/tecno-spark-go-3-4-64gb.png" alt="TECNO Spark Go 3" loading="lazy">
+          <img src="./assets/img/tecno-spark-go-3-4-64gb.webp" alt="TECNO Spark Go 3" loading="lazy">
           
         </div>
         <div class="card-body">
@@ -993,7 +993,7 @@ layout: null
         </div>
         <div class="card-media">
           
-          <img src="./assets/img/poco-c81x-3-64gb.jpg" alt="Poco C81X" loading="lazy">
+          <img src="./assets/img/poco-c81x-3-64gb.webp" alt="Poco C81X" loading="lazy">
           
         </div>
         <div class="card-body">
@@ -1022,7 +1022,7 @@ layout: null
         </div>
         <div class="card-media">
           
-          <img src="./assets/img/itel-acity-a100c.png" alt="iTel Acity A100C" loading="lazy">
+          <img src="./assets/img/itel-acity-a100c.webp" alt="iTel Acity A100C" loading="lazy">
           
         </div>
         <div class="card-body">
