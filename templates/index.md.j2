@@ -1,0 +1,563 @@
+---
+layout: null
+---
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{ store_tagline }}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --ink: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --accent: #2563eb;
+      --wa: #16a34a;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      -webkit-font-smoothing: antialiased;
+    }
+    .hero {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 55%, #0284c7 100%);
+      color: #fff;
+      padding: 32px 16px 44px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 85% 20%, rgba(56, 189, 248, 0.25), transparent 50%);
+      pointer-events: none;
+    }
+    .hero-inner {
+      max-width: 1220px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 1;
+    }
+    .hero-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      backdrop-filter: blur(8px);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      margin-bottom: 12px;
+    }
+    .hero h1 {
+      margin: 0 0 8px;
+      font-size: clamp(1.65rem, 3.4vw, 2.5rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+    .hero p {
+      margin: 0 0 20px;
+      color: rgba(241, 245, 249, 0.9);
+      font-size: clamp(0.92rem, 1.5vw, 1.05rem);
+      max-width: 620px;
+    }
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+    .search-wrap {
+      position: relative;
+      flex: 1 1 280px;
+      max-width: 440px;
+    }
+    .search-wrap svg {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #64748b;
+      pointer-events: none;
+    }
+    .search-box {
+      width: 100%;
+      padding: 12px 14px 12px 40px;
+      border: none;
+      border-radius: 12px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      background: #ffffff;
+      color: var(--ink);
+      box-shadow: 0 10px 25px rgba(2, 6, 23, 0.22);
+      outline: none;
+    }
+    .sort-select {
+      padding: 12px 14px;
+      border: none;
+      border-radius: 12px;
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 600;
+      background: rgba(255, 255, 255, 0.95);
+      color: var(--ink);
+      cursor: pointer;
+      box-shadow: 0 10px 25px rgba(2, 6, 23, 0.18);
+    }
+    .main-wrap {
+      max-width: 1220px;
+      margin: -22px auto 36px;
+      padding: 0 16px;
+      position: relative;
+      z-index: 2;
+    }
+    .chips-bar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 12px;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      margin-bottom: 18px;
+    }
+    .chips-bar::-webkit-scrollbar { display: none; }
+    .chip {
+      flex: 0 0 auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      color: #334155;
+      padding: 7px 13px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all .18s ease;
+    }
+    .chip .cnt {
+      background: rgba(15, 23, 42, 0.08);
+      padding: 1px 7px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+    }
+    .chip:hover { border-color: #94a3b8; background: #fff; }
+    .chip.active {
+      background: linear-gradient(135deg, #1e3a8a, #2563eb);
+      color: #fff;
+      border-color: transparent;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
+    }
+    .chip.active .cnt {
+      background: rgba(255, 255, 255, 0.22);
+      color: #fff;
+    }
+    .results-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+      font-size: 0.86rem;
+      color: var(--muted);
+      font-weight: 500;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(245px, 1fr));
+      gap: 18px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
+      transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+    }
+    .card:hover {
+      transform: translateY(-4px);
+      border-color: #bfdbfe;
+      box-shadow: 0 14px 30px rgba(15, 23, 42, 0.1);
+    }
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 14px 0;
+    }
+    .badge {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 8px;
+      letter-spacing: 0.01em;
+    }
+    .stock-dot {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: #15803d;
+    }
+    .stock-dot::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #22c55e;
+    }
+    .card-media {
+      height: 175px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      background: radial-gradient(circle at center, #f8fafc 0%, #ffffff 75%);
+    }
+    .card-media img {
+      max-height: 100%;
+      max-width: 100%;
+      object-fit: contain;
+      transition: transform .25s ease;
+    }
+    .card:hover .card-media img { transform: scale(1.04); }
+    .no-img { font-size: 2.8rem; }
+    .card-body {
+      padding: 4px 16px 16px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      gap: 10px;
+    }
+    .model {
+      margin: 0;
+      font-size: 1.04rem;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.3;
+    }
+    .specs-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .spec-pill {
+      background: #f1f5f9;
+      color: #1e293b;
+      font-size: 0.74rem;
+      font-weight: 600;
+      padding: 4px 9px;
+      border-radius: 7px;
+    }
+    .spec-pill.muted {
+      color: var(--muted);
+      font-weight: 500;
+    }
+    .price-row {
+      margin-top: auto;
+      padding-top: 8px;
+      border-top: 1px dashed var(--border);
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+    }
+    .price-label {
+      display: block;
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .price {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--ink);
+      letter-spacing: -0.02em;
+    }
+    .price small {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+    .btn-wa {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      text-decoration: none;
+      background: linear-gradient(135deg, #16a34a, #15803d);
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.88rem;
+      padding: 11px 14px;
+      border-radius: 11px;
+      box-shadow: 0 4px 12px rgba(22, 163, 74, 0.24);
+      transition: transform .15s ease, box-shadow .15s ease;
+    }
+    .btn-wa:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 16px rgba(22, 163, 74, 0.34);
+    }
+    .empty-state {
+      display: none;
+      text-align: center;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 40px 20px;
+      color: var(--muted);
+    }
+    .fab-wa {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      z-index: 50;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #16a34a;
+      color: #fff;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.88rem;
+      padding: 12px 16px;
+      border-radius: 999px;
+      box-shadow: 0 10px 25px rgba(22, 163, 74, 0.4);
+    }
+    .site-footer {
+      background: #0f172a;
+      color: #e2e8f0;
+      padding: 36px 16px 88px;
+      margin-top: 24px;
+    }
+    .footer-inner {
+      max-width: 1220px;
+      margin: 0 auto;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.2);
+    }
+    .footer-col h4 {
+      margin: 0 0 8px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: #ffffff;
+    }
+    .footer-col p {
+      margin: 0;
+      font-size: 0.84rem;
+      line-height: 1.5;
+      color: #94a3b8;
+    }
+    .footer-bottom {
+      padding-top: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.8rem;
+      color: #94a3b8;
+    }
+    .back-top {
+      color: #38bdf8;
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .back-top:hover { text-decoration: underline; }
+    @media (max-width: 540px) {
+      .hero { padding: 24px 14px 38px; }
+      .grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+      .card { border-radius: 14px; }
+      .card-top { padding: 9px 10px 0; }
+      .stock-dot { display: none; }
+      .card-media { height: 130px; padding: 10px; }
+      .card-body { padding: 4px 10px 12px; gap: 7px; }
+      .model { font-size: 0.9rem; }
+      .spec-pill { font-size: 0.69rem; padding: 3px 7px; }
+      .price { font-size: 1.12rem; }
+      .btn-wa { font-size: 0.78rem; padding: 9px 8px; gap: 5px; }
+      .btn-wa svg { width: 14px; height: 14px; }
+    }
+  </style>
+</head>
+<body id="top">
+  <header class="hero">
+    <div class="hero-inner">
+      <div class="hero-pill">⚡ Equipos Nuevos · Entrega Rápida · Garantía</div>
+      <h1>{{ store_tagline }}</h1>
+      <p>Explora los modelos disponibles por marca y capacidad. Haz clic en cualquier equipo para consultar colores y coordinar tu pedido directo por WhatsApp.</p>
+      <div class="toolbar">
+        <div class="search-wrap">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <input id="catSearch" class="search-box" type="search" placeholder="Buscar por marca, modelo o memoria (ej. 128 GB)...">
+        </div>
+        <select id="sortSelect" class="sort-select" aria-label="Ordenar productos">
+          <option value="default">Ordenar: Por marca</option>
+          <option value="price-asc">Precio: Menor a mayor</option>
+          <option value="price-desc">Precio: Mayor a menor</option>
+        </select>
+      </div>
+    </div>
+  </header>
+
+  <main class="main-wrap">
+    <div class="chips-bar" id="brandChips">
+      <button class="chip active" data-brand="ALL">Todos <span class="cnt">{{ products | length }}</span></button>
+      {% for b in brands %}
+      <button class="chip" data-brand="{{ b.name }}">{{ b.name }} <span class="cnt">{{ b.count }}</span></button>
+      {% endfor %}
+    </div>
+
+    <div class="results-meta">
+      <span id="visibleCount">Mostrando {{ products | length }} equipos disponibles</span>
+      <span>Precios en USD</span>
+    </div>
+
+    <div class="grid" id="catalogGrid">
+      {% for p in products %}
+      <article class="card" data-index="{{ loop.index0 }}" data-brand="{{ p.brand }}" data-price="{{ '%.2f' | format(p.price) }}" data-search="{{ p.search_text }}">
+        <div class="card-top">
+          <span class="badge" style="background:{{ p.badge_bg }};color:{{ p.badge_fg }};">{{ p.brand }}</span>
+          <span class="stock-dot">Disponible</span>
+        </div>
+        <div class="card-media">
+          {% if p.img %}
+          <img src="{{ p.img }}" alt="{{ p.model }}" loading="lazy">
+          {% else %}
+          <div class="no-img">📱</div>
+          {% endif %}
+        </div>
+        <div class="card-body">
+          <h3 class="model">{{ p.model }}</h3>
+          <div class="specs-row">
+            <span class="spec-pill">{{ p.specs }}</span>
+            <span class="spec-pill muted">Varios colores</span>
+          </div>
+          <div class="price-row">
+            <div>
+              <span class="price-label">Precio</span>
+              <div class="price">${{ '%.2f' | format(p.price) }} <small>USD</small></div>
+            </div>
+          </div>
+          <a class="btn-wa" href="{{ p.wa_url }}" target="_blank" rel="noopener">
+            {{ wa_icon | safe }}
+            <span>Pedir por WhatsApp</span>
+          </a>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+
+    <div class="empty-state" id="emptyState">
+      <strong>No encontramos equipos con ese criterio</strong>
+      <p>Prueba borrando el texto de búsqueda o selecciona "Todos" en las marcas.</p>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <h4>Atención y Pedidos</h4>
+          <p>{{ store_hours }}<br>Respuesta directa por WhatsApp sin intermediarios.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Entrega y Disponibilidad</h4>
+          <p>{{ delivery_info }}.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Garantía y Soporte</h4>
+          <p>{{ warranty_info }}.</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>{{ store_tagline }} · Precios expresados en USD</span>
+        <a class="back-top" href="#top">↑ Volver arriba</a>
+      </div>
+    </div>
+  </footer>
+
+  <a class="fab-wa" href="{{ general_wa }}" target="_blank" rel="noopener">
+    {{ wa_icon | safe }}
+    <span>Consultar por WhatsApp</span>
+  </a>
+
+  <script>
+    (function() {
+      const chips = document.querySelectorAll('#brandChips .chip');
+      const search = document.getElementById('catSearch');
+      const sortSelect = document.getElementById('sortSelect');
+      const grid = document.getElementById('catalogGrid');
+      const cards = Array.from(document.querySelectorAll('#catalogGrid .card'));
+      const countLabel = document.getElementById('visibleCount');
+      const emptyState = document.getElementById('emptyState');
+      let activeBrand = 'ALL';
+
+      function updateView() {
+        const q = (search.value || '').trim().toLowerCase();
+        const sortBy = sortSelect.value;
+
+        const sorted = [...cards].sort((a, b) => {
+          if (sortBy === 'price-asc') return parseFloat(a.dataset.price) - parseFloat(b.dataset.price);
+          if (sortBy === 'price-desc') return parseFloat(b.dataset.price) - parseFloat(a.dataset.price);
+          return parseInt(a.dataset.index, 10) - parseInt(b.dataset.index, 10);
+        });
+
+        let visible = 0;
+        sorted.forEach(card => {
+          const matchBrand = activeBrand === 'ALL' || card.dataset.brand === activeBrand;
+          const matchText = !q || card.dataset.search.includes(q);
+          const show = matchBrand && matchText;
+          card.style.display = show ? '' : 'none';
+          if (show) visible++;
+          grid.appendChild(card);
+        });
+
+        countLabel.textContent = `Mostrando ${visible} ${visible === 1 ? 'equipo disponible' : 'equipos disponibles'}`;
+        emptyState.style.display = visible === 0 ? 'block' : 'none';
+      }
+
+      chips.forEach(chip => {
+        chip.addEventListener('click', () => {
+          chips.forEach(c => c.classList.remove('active'));
+          chip.classList.add('active');
+          activeBrand = chip.dataset.brand;
+          updateView();
+        });
+      });
+
+      search.addEventListener('input', updateView);
+      sortSelect.addEventListener('change', updateView);
+    })();
+  </script>
+</body>
+</html>
