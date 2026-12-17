@@ -19,7 +19,7 @@ REPO_ROOT = Path(__file__).resolve().parent.parent
 IMG_DIR = REPO_ROOT / "assets" / "img"
 TEMPLATE_DIR = REPO_ROOT / "templates"
 TEMPLATE_NAME = "index.md.j2"
-OUTPUT_MD = REPO_ROOT / "index.md"
+OUTPUT_MD = REPO_ROOT / "index.html"
 
 STORE_TAGLINE = "Catálogo de Dispositivos Móviles"
 STORE_HOURS = "Atención por WhatsApp: Lun – Sáb · 9:00 AM – 7:00 PM"
