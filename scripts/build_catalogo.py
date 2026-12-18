@@ -35,6 +35,45 @@ STORE_HOURS = "Atención por WhatsApp: Lun – Sáb · 9:00 AM – 7:00 PM"
 DELIVERY_INFO = "Coordinación de entrega directa y confirmación de colores al momento del pedido"
 WARRANTY_INFO = "Equipos verificados · Consulta condiciones de garantía antes de confirmar tu compra"
 
+USER_AGENT_PROFILES = [
+    {
+        "User-Agent": (
+            "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
+            "AppleWebKit/537.36 (KHTML, like Gecko) "
+            "Chrome/131.0.0.0 Safari/537.36"
+        ),
+        "sec-ch-ua": '"Google Chrome";v="131", "Chromium";v="131", "Not_A Brand";v="24"',
+        "sec-ch-ua-mobile": "?0",
+        "sec-ch-ua-platform": '"Windows"',
+    },
+    {
+        "User-Agent": (
+            "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) "
+            "AppleWebKit/537.36 (KHTML, like Gecko) "
+            "Chrome/131.0.0.0 Safari/537.36"
+        ),
+        "sec-ch-ua": '"Google Chrome";v="131", "Chromium";v="131", "Not_A Brand";v="24"',
+        "sec-ch-ua-mobile": "?0",
+        "sec-ch-ua-platform": '"macOS"',
+    },
+    {
+        "User-Agent": (
+            "Mozilla/5.0 (X11; Linux x86_64) "
+            "AppleWebKit/537.36 (KHTML, like Gecko) "
+            "Chrome/130.0.0.0 Safari/537.36"
+        ),
+        "sec-ch-ua": '"Chromium";v="130", "Google Chrome";v="130", "Not?A_Brand";v="99"',
+        "sec-ch-ua-mobile": "?0",
+        "sec-ch-ua-platform": '"Linux"',
+    },
+    {
+        "User-Agent": (
+            "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:133.0) "
+            "Gecko/20100101 Firefox/133.0"
+        ),
+    },
+]
+
 BRAND_MAP = [
     ("Samsung", ["galaxy", "samsung"]),
     ("Xiaomi / Redmi / POCO", ["redmi", "poco", "xiaomi"]),
@@ -81,16 +120,26 @@ def build_session() -> requests.Session:
     session.mount("https://", adapter)
     session.mount("http://", adapter)
     session.headers.update({
-        "User-Agent": (
-            "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
-            "AppleWebKit/537.36 (KHTML, like Gecko) "
-            "Chrome/131.0.0.0 Safari/537.36"
-        ),
-        "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+        "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,*/*;q=0.8",
         "Accept-Language": "es-ES,es;q=0.9,en;q=0.8",
-        "Referer": BASE_URL,
+        "Upgrade-Insecure-Requests": "1",
     })
     return session
+
+
+def build_nav_headers(profile: dict, referer: str) -> dict:
+    headers = {
+        "User-Agent": profile["User-Agent"],
+        "Referer": referer,
+        "Sec-Fetch-Dest": "document",
+        "Sec-Fetch-Mode": "navigate",
+        "Sec-Fetch-Site": "same-origin",
+        "Sec-Fetch-User": "?1",
+    }
+    for k in ("sec-ch-ua", "sec-ch-ua-mobile", "sec-ch-ua-platform"):
+        if k in profile:
+            headers[k] = profile[k]
+    return headers
 
 
 def sleep_between_pages(current_page: int) -> None:
@@ -170,7 +219,7 @@ def split_model_and_specs(raw_title: str) -> tuple[str, str]:
     return raw_title, "Edición Estándar"
 
 
-def download_image(session: requests.Session, img_url: str, slug: str) -> str:
+def download_image(session: requests.Session, img_url: str, slug: str, headers: dict | None = None) -> str:
     """Descarga la imagen y la convierte automáticamente a WebP optimizado."""
     if not img_url or img_url.startswith("data:"):
         return ""
@@ -182,7 +231,7 @@ def download_image(session: requests.Session, img_url: str, slug: str) -> str:
         return f"./assets/img/{slug}.webp"
 
     try:
-        r = session.get(img_url, timeout=15)
+        r = session.get(img_url, headers=headers, timeout=15)
         if r.status_code != 200 or not r.content:
             return f"./assets/img/{slug}.webp" if local_path.exists() else ""
 
@@ -235,26 +284,45 @@ def extract_price(item) -> float | None:
 
 def scrape_catalog() -> list[dict]:
     session = build_session()
+    profile = random.choice(USER_AGENT_PROFILES)
     products = []
     seen = set()
     page = 1
+    current_referer = BASE_URL
 
     while page <= MAX_PAGES:
         url = BASE_URL if page == 1 else f"{BASE_URL}page/{page}/"
+        headers = build_nav_headers(profile, current_referer)
+
         try:
-            resp = session.get(url, timeout=20, allow_redirects=True)
+            resp = session.get(url, headers=headers, timeout=20, allow_redirects=True)
         except requests.RequestException as exc:
             print(f"[WARN] Error de red en página {page} ({url}): {exc}")
             break
 
-        print(f"[Página {page}] GET {url} -> HTTP {resp.status_code} (final: {resp.url})")
+        mitigated = resp.headers.get("cf-mitigated", "")
+        print(
+            f"[Página {page}] GET {url} -> HTTP {resp.status_code} "
+            f"(final: {resp.url}, cf-mitigated: {mitigated or 'none'})"
+        )
+        if resp.status_code == 403:
+            print(f"[ERROR] 403 en página {page}. Extracto: {resp.text[:240]!r}")
+            break
         if resp.status_code != 200:
             break
 
-        # Evita bucle si WooCommerce redirige /page/N/ de vuelta a la portada de categoría
         if page > 1 and resp.url.rstrip("/") == BASE_URL.rstrip("/"):
             print("[INFO] Redirigido a la URL base; fin de paginación detectado.")
             break
+
+        current_referer = resp.url
+        img_headers = {
+            "User-Agent": profile["User-Agent"],
+            "Referer": current_referer,
+            "Sec-Fetch-Dest": "image",
+            "Sec-Fetch-Mode": "no-cors",
+            "Sec-Fetch-Site": "same-origin",
+        }
 
         soup = BeautifulSoup(resp.text, "html.parser")
         items = soup.select("ul.products li.product, li.product")
@@ -288,7 +356,7 @@ def scrape_catalog() -> list[dict]:
                 raw_img = img_el.get("data-lazy-src") or img_el.get("data-src") or img_el.get("src") or ""
                 img_url = urllib.parse.urljoin(resp.url, raw_img)
 
-            local_img = download_image(session, img_url, slug)
+            local_img = download_image(session, img_url, slug, headers=img_headers)
             products.append({
                 "brand": brand,
                 "full_title": raw_title,
