@@ -31,7 +31,7 @@ jobs:
         run: pip install requests beautifulsoup4 jinja2 pillow
 
       - name: Ejecutar sincronización y limpieza
-        run: python scripts/build_catalogo.py
+        run: python scripts/build_catalogo_sheet.py
 
       - name: Publicar cambios en GitHub Pages
         run: |

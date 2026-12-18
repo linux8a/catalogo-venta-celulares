@@ -122,19 +122,79 @@
       position: relative;
       z-index: 2;
     }
-    .chips-bar {
+    .chips-wrap {
+      position: relative;
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 16px;
-      padding: 12px;
+      padding: 10px;
       box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 18px;
+    }
+    .chips-wrap::before,
+    .chips-wrap::after {
+      content: "";
+      position: absolute;
+      top: 10px;
+      bottom: 10px;
+      width: 28px;
+      pointer-events: none;
+      z-index: 2;
+      opacity: 0;
+      transition: opacity .18s ease;
+    }
+    .chips-wrap::before {
+      left: 50px;
+      background: linear-gradient(90deg, var(--surface), rgba(255, 255, 255, 0));
+    }
+    .chips-wrap::after {
+      right: 50px;
+      background: linear-gradient(270deg, var(--surface), rgba(255, 255, 255, 0));
+    }
+    .chips-wrap.can-prev::before { opacity: 1; }
+    .chips-wrap.can-next::after { opacity: 1; }
+    .chips-bar {
+      flex: 1 1 auto;
+      min-width: 0;
       display: flex;
       gap: 8px;
       overflow-x: auto;
+      scroll-behavior: smooth;
       scrollbar-width: none;
-      margin-bottom: 18px;
+      padding: 2px 4px;
     }
     .chips-bar::-webkit-scrollbar { display: none; }
+    .chips-nav {
+      flex: 0 0 auto;
+      width: 36px;
+      height: 36px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      color: var(--ink);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all .16s ease;
+      z-index: 3;
+    }
+    .chips-nav:hover:not(:disabled) {
+      background: #eff6ff;
+      border-color: #93c5fd;
+      color: var(--accent);
+    }
+    .chips-nav:active:not(:disabled) {
+      transform: scale(0.94);
+    }
+    .chips-nav:disabled {
+      opacity: 0.32;
+      cursor: default;
+      pointer-events: none;
+    }
     .chip {
       flex: 0 0 auto;
       display: inline-flex;
@@ -150,6 +210,7 @@
       font-weight: 600;
       cursor: pointer;
       transition: all .18s ease;
+      white-space: nowrap;
     }
     .chip .cnt {
       background: rgba(15, 23, 42, 0.08);
@@ -343,51 +404,26 @@
       text-decoration: none;
       border-radius: 50%;
       box-shadow: 0 4px 14px rgba(22, 163, 74, 0.28);
-      transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.25s ease;   /* ← transición de color */
-
-      /* Entrada + Pulse */
-      animation: 
+      transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.25s ease;
+      animation:
         fabEntrance 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.8s both,
         fabPulse 2.8s ease-in-out 2s infinite;
     }
-
     .fab-wa:hover {
       transform: scale(1.08);
       background-color: #15803d;
       box-shadow: 0 6px 18px rgba(22, 163, 74, 0.38);
-      animation-play-state: paused; /* se detiene el pulse al pasar el mouse */
+      animation-play-state: paused;
     }
-
-    /* Ocultamos el texto */
-    .fab-wa span {
-      display: none;
-    }
-
-    .fab-wa svg {
-      width: 22px;
-      height: 22px;
-    }
-
-    /* Animación de entrada */
+    .fab-wa span { display: none; }
+    .fab-wa svg { width: 22px; height: 22px; }
     @keyframes fabEntrance {
-      from {
-        opacity: 0;
-        transform: scale(0.4) translateY(24px);
-      }
-      to {
-        opacity: 1;
-        transform: scale(1) translateY(0);
-      }
+      from { opacity: 0; transform: scale(0.4) translateY(24px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
     }
-
-    /* Pulso suave */
     @keyframes fabPulse {
-      0%, 100% {
-        box-shadow: 0 4px 14px rgba(22, 163, 74, 0.28);
-      }
-      50% {
-        box-shadow: 0 4px 22px rgba(22, 163, 74, 0.5);
-      }
+      0%, 100% { box-shadow: 0 4px 14px rgba(22, 163, 74, 0.28); }
+      50% { box-shadow: 0 4px 22px rgba(22, 163, 74, 0.5); }
     }
     .site-footer {
       background: #0f172a;
@@ -395,10 +431,7 @@
       padding: 36px 16px 88px;
       margin-top: 24px;
     }
-    .footer-inner {
-      max-width: 1220px;
-      margin: 0 auto;
-    }
+    .footer-inner { max-width: 1220px; margin: 0 auto; }
     .footer-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
@@ -428,14 +461,15 @@
       font-size: 0.8rem;
       color: #94a3b8;
     }
-    .back-top {
-      color: #38bdf8;
-      text-decoration: none;
-      font-weight: 600;
-    }
+    .back-top { color: #38bdf8; text-decoration: none; font-weight: 600; }
     .back-top:hover { text-decoration: underline; }
     @media (max-width: 540px) {
       .hero { padding: 24px 14px 38px; }
+      .chips-wrap { padding: 8px; gap: 4px; }
+      .chips-wrap::before { left: 40px; width: 20px; }
+      .chips-wrap::after { right: 40px; width: 20px; }
+      .chips-nav { width: 32px; height: 32px; }
+      .chip { padding: 6px 11px; font-size: 0.8rem; }
       .grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
       .card { border-radius: 14px; }
       .card-top { padding: 9px 10px 0; }
@@ -471,11 +505,19 @@
   </header>
 
   <main class="main-wrap">
-    <div class="chips-bar" id="brandChips">
-      <button class="chip active" data-brand="ALL">Todos <span class="cnt">{{ products | length }}</span></button>
-      {% for b in brands %}
-      <button class="chip" data-brand="{{ b.name }}">{{ b.name }} <span class="cnt">{{ b.count }}</span></button>
-      {% endfor %}
+    <div class="chips-wrap" id="chipsWrap">
+      <button class="chips-nav prev" id="chipsPrev" type="button" aria-label="Marcas anteriores" disabled>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+      </button>
+      <div class="chips-bar" id="brandChips" role="tablist" aria-label="Filtrar por marca">
+        <button class="chip active" data-brand="ALL">Todos <span class="cnt">{{ products | length }}</span></button>
+        {% for b in brands %}
+        <button class="chip" data-brand="{{ b.name }}">{{ b.name }} <span class="cnt">{{ b.count }}</span></button>
+        {% endfor %}
+      </div>
+      <button class="chips-nav next" id="chipsNext" type="button" aria-label="Siguientes marcas" disabled>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+      </button>
     </div>
 
     <div class="results-meta">
@@ -554,6 +596,10 @@
 
   <script>
     (function() {
+      const chipsWrap = document.getElementById('chipsWrap');
+      const chipsBar = document.getElementById('brandChips');
+      const prevBtn = document.getElementById('chipsPrev');
+      const nextBtn = document.getElementById('chipsNext');
       const chips = document.querySelectorAll('#brandChips .chip');
       const search = document.getElementById('catSearch');
       const sortSelect = document.getElementById('sortSelect');
@@ -562,6 +608,33 @@
       const countLabel = document.getElementById('visibleCount');
       const emptyState = document.getElementById('emptyState');
       let activeBrand = 'ALL';
+
+      function syncChipArrows() {
+        if (!chipsBar || !prevBtn || !nextBtn || !chipsWrap) return;
+        const maxScroll = Math.max(0, chipsBar.scrollWidth - chipsBar.clientWidth);
+        const current = chipsBar.scrollLeft;
+        const canPrev = current > 2;
+        const canNext = current < maxScroll - 2;
+
+        prevBtn.disabled = !canPrev;
+        nextBtn.disabled = !canNext;
+        chipsWrap.classList.toggle('can-prev', canPrev);
+        chipsWrap.classList.toggle('can-next', canNext);
+      }
+
+      if (prevBtn && nextBtn && chipsBar) {
+        prevBtn.addEventListener('click', () => {
+          const step = Math.max(180, Math.round(chipsBar.clientWidth * 0.72));
+          chipsBar.scrollBy({ left: -step, behavior: 'smooth' });
+        });
+        nextBtn.addEventListener('click', () => {
+          const step = Math.max(180, Math.round(chipsBar.clientWidth * 0.72));
+          chipsBar.scrollBy({ left: step, behavior: 'smooth' });
+        });
+        chipsBar.addEventListener('scroll', syncChipArrows, { passive: true });
+        window.addEventListener('resize', syncChipArrows);
+        window.addEventListener('load', syncChipArrows);
+      }
 
       function updateView() {
         const q = (search.value || '').trim().toLowerCase();
@@ -592,12 +665,14 @@
           chips.forEach(c => c.classList.remove('active'));
           chip.classList.add('active');
           activeBrand = chip.dataset.brand;
+          chip.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
           updateView();
         });
       });
 
       search.addEventListener('input', updateView);
       sortSelect.addEventListener('change', updateView);
+      syncChipArrows();
     })();
   </script>
 </body>
