@@ -2,7 +2,9 @@
 import html
 import io
 import os
+import random
 import re
+import time
 import urllib.parse
 from pathlib import Path
 
@@ -10,10 +12,17 @@ import requests
 from bs4 import BeautifulSoup
 from jinja2 import Environment, FileSystemLoader, TemplateNotFound, select_autoescape
 from PIL import Image
+from requests.adapters import HTTPAdapter
+from urllib3.util.retry import Retry
 
-WHATSAPP_NUMBER = "5352725002"
-MARGEN_GANANCIA = 0.0
-BASE_URL = "https://expresssolutions.com/categoria-producto/celulares/"
+WHATSAPP_NUMBER = os.getenv("WHATSAPP_NUMBER", "5352725002")
+MARGEN_GANANCIA = float(os.getenv("MARGEN_GANANCIA", "0.0"))
+BASE_URL = os.getenv("BASE_URL", "https://expresssolutions.com/categoria-producto/celulares/")
+
+MAX_PAGES = int(os.getenv("MAX_PAGES", "10"))
+PAGE_DELAY_MIN = float(os.getenv("PAGE_DELAY_MIN", "2.5"))
+PAGE_DELAY_MAX = float(os.getenv("PAGE_DELAY_MAX", "5.5"))
+IMG_DELAY = float(os.getenv("IMG_DELAY", "0.25"))
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 IMG_DIR = REPO_ROOT / "assets" / "img"
@@ -57,6 +66,41 @@ BRAND_COLORS = {
     "SKY": ("#f0fdfa", "#0f766e"),
     "CLOVERTEK": ("#f8fafc", "#334155"),
 }
+
+
+def build_session() -> requests.Session:
+    session = requests.Session()
+    retry = Retry(
+        total=3,
+        backoff_factor=1.5,
+        status_forcelist=(429, 500, 502, 503, 504),
+        allowed_methods=("GET",),
+        raise_on_status=False,
+    )
+    adapter = HTTPAdapter(max_retries=retry)
+    session.mount("https://", adapter)
+    session.mount("http://", adapter)
+    session.headers.update({
+        "User-Agent": (
+            "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
+            "AppleWebKit/537.36 (KHTML, like Gecko) "
+            "Chrome/131.0.0.0 Safari/537.36"
+        ),
+        "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+        "Accept-Language": "es-ES,es;q=0.9,en;q=0.8",
+        "Referer": BASE_URL,
+    })
+    return session
+
+
+def sleep_between_pages(current_page: int) -> None:
+    if PAGE_DELAY_MAX <= 0:
+        return
+    low = max(0.0, min(PAGE_DELAY_MIN, PAGE_DELAY_MAX))
+    high = max(low, PAGE_DELAY_MAX)
+    delay = random.uniform(low, high)
+    print(f"[DELAY] Esperando {delay:.2f}s antes de pasar de la página {current_page} a la {current_page + 1}...")
+    time.sleep(delay)
 
 
 def detect_brand(title: str) -> str:
@@ -134,7 +178,6 @@ def download_image(session: requests.Session, img_url: str, slug: str) -> str:
     IMG_DIR.mkdir(parents=True, exist_ok=True)
     local_path = IMG_DIR / f"{slug}.webp"
 
-    # Si ya existe un WebP válido, reutilizarlo
     if local_path.exists() and local_path.stat().st_size > 2000:
         return f"./assets/img/{slug}.webp"
 
@@ -145,15 +188,12 @@ def download_image(session: requests.Session, img_url: str, slug: str) -> str:
 
         img = Image.open(io.BytesIO(r.content)).convert("RGB")
 
-        # Redimensionar si es muy grande
         max_side = 600
         if max(img.size) > max_side:
             img.thumbnail((max_side, max_side), Image.Resampling.LANCZOS)
 
-        # Guardar como WebP optimizado
         img.save(local_path, "WEBP", quality=82, method=6)
 
-        # Limpiar posibles versiones antiguas (png/jpg con o sin precio)
         for old in IMG_DIR.glob(f"{slug}.*"):
             if old.suffix.lower() in {".png", ".jpg", ".jpeg", ".gif"} and old != local_path:
                 try:
@@ -161,13 +201,15 @@ def download_image(session: requests.Session, img_url: str, slug: str) -> str:
                 except Exception:
                     pass
 
-        # También limpiar variantes con precio en el nombre
         for old in IMG_DIR.glob(f"{slug}-*.*"):
             if old.suffix.lower() in {".png", ".jpg", ".jpeg", ".webp", ".gif"} and old != local_path:
                 try:
                     old.unlink()
                 except Exception:
                     pass
+
+        if IMG_DELAY > 0:
+            time.sleep(IMG_DELAY)
 
         return f"./assets/img/{slug}.webp"
 
@@ -192,26 +234,26 @@ def extract_price(item) -> float | None:
 
 
 def scrape_catalog() -> list[dict]:
-    session = requests.Session()
-    headers = {
-        "User-Agent": (
-            "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
-            "AppleWebKit/537.36 (KHTML, like Gecko) "
-            "Chrome/131.0.0.0 Safari/537.36"
-        ),
-        "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
-        "Accept-Language": "es-ES,es;q=0.9,en;q=0.8",
-        "Referer": BASE_URL,
-    }
+    session = build_session()
     products = []
     seen = set()
     page = 1
 
-    while page <= 10:
+    while page <= MAX_PAGES:
         url = BASE_URL if page == 1 else f"{BASE_URL}page/{page}/"
-        resp = session.get(url, headers=headers, timeout=20, allow_redirects=True)
-        print(f"[Página {page}] GET {url} -> HTTP {resp.status_code}")
+        try:
+            resp = session.get(url, timeout=20, allow_redirects=True)
+        except requests.RequestException as exc:
+            print(f"[WARN] Error de red en página {page} ({url}): {exc}")
+            break
+
+        print(f"[Página {page}] GET {url} -> HTTP {resp.status_code} (final: {resp.url})")
         if resp.status_code != 200:
+            break
+
+        # Evita bucle si WooCommerce redirige /page/N/ de vuelta a la portada de categoría
+        if page > 1 and resp.url.rstrip("/") == BASE_URL.rstrip("/"):
+            print("[INFO] Redirigido a la URL base; fin de paginación detectado.")
             break
 
         soup = BeautifulSoup(resp.text, "html.parser")
@@ -243,7 +285,8 @@ def scrape_catalog() -> list[dict]:
             img_el = item.select_one("img")
             img_url = ""
             if img_el:
-                img_url = img_el.get("data-lazy-src") or img_el.get("data-src") or img_el.get("src") or ""
+                raw_img = img_el.get("data-lazy-src") or img_el.get("data-src") or img_el.get("src") or ""
+                img_url = urllib.parse.urljoin(resp.url, raw_img)
 
             local_img = download_image(session, img_url, slug)
             products.append({
@@ -258,6 +301,10 @@ def scrape_catalog() -> list[dict]:
 
         if added == 0:
             break
+
+        if page < MAX_PAGES:
+            sleep_between_pages(page)
+
         page += 1
 
     return products
