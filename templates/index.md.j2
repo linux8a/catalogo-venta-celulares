@@ -318,11 +318,13 @@
       box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
     }
 
-    /* Popover minimalista de precio */
-    .price-filter {
+    /* Popover minimalista de precio y orden */
+    .price-filter,
+    .sort-filter {
       position: relative;
     }
-    .price-trigger {
+    .price-trigger,
+    .sort-trigger {
       display: inline-flex;
       align-items: center;
       gap: 8px;
@@ -339,38 +341,88 @@
       transition: all .16s ease;
     }
     .price-trigger:hover,
-    .price-filter.is-open .price-trigger {
+    .price-filter.is-open .price-trigger,
+    .sort-trigger:hover,
+    .sort-filter.is-open .sort-trigger {
       background: #ffffff;
       border-color: #93c5fd;
     }
-    .price-trigger.is-filtered {
+    .price-trigger.is-filtered,
+    .sort-trigger.is-sorted {
       background: #eff6ff;
       border-color: #93c5fd;
       color: #1d4ed8;
     }
-    .price-trigger svg {
+    .price-trigger svg,
+    .sort-trigger svg {
       transition: transform .18s ease;
       opacity: 0.7;
     }
-    .price-filter.is-open .price-trigger svg {
+    .price-filter.is-open .price-trigger svg,
+    .sort-filter.is-open .sort-trigger svg {
       transform: rotate(180deg);
     }
-    .price-popover {
+    .price-popover,
+    .sort-popover {
       display: none;
       position: absolute;
       top: calc(100% + 8px);
       right: 0;
-      width: 288px;
       background: rgba(255, 255, 255, 0.98);
       backdrop-filter: blur(12px);
       border: 1px solid var(--border);
       border-radius: 16px;
-      padding: 14px 16px;
       box-shadow: 0 18px 38px rgba(15, 23, 42, 0.16);
       z-index: 40;
     }
-    .price-filter.is-open .price-popover {
+    .price-popover {
+      width: 288px;
+      padding: 14px 16px;
+    }
+    .sort-popover {
+      width: 238px;
+      padding: 6px;
+    }
+    .price-filter.is-open .price-popover,
+    .sort-filter.is-open .sort-popover {
       display: block;
+    }
+    .sort-option {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      border: none;
+      background: transparent;
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 0.86rem;
+      font-weight: 600;
+      text-align: left;
+      padding: 9px 12px;
+      border-radius: 11px;
+      cursor: pointer;
+      transition: background-color .14s ease, color .14s ease;
+    }
+    .sort-option:hover {
+      background: #f1f5f9;
+    }
+    .sort-option.is-active {
+      background: #eff6ff;
+      color: #1d4ed8;
+      font-weight: 700;
+    }
+    .sort-check {
+      width: 16px;
+      height: 16px;
+      flex: 0 0 auto;
+      opacity: 0;
+      color: var(--accent);
+      transition: opacity .14s ease;
+    }
+    .sort-option.is-active .sort-check {
+      opacity: 1;
     }
     .price-popover-head {
       display: flex;
@@ -475,25 +527,6 @@
       padding: 2px 4px;
     }
     .price-mini-reset:hover { text-decoration: underline; }
-
-    .sort-select {
-      padding: 11px 14px;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      font-family: inherit;
-      font-size: 0.9rem;
-      font-weight: 600;
-      background: #f8fafc;
-      color: var(--ink);
-      cursor: pointer;
-      outline: none;
-      transition: border-color .16s ease, background-color .16s ease;
-    }
-    .sort-select:hover,
-    .sort-select:focus {
-      background: #ffffff;
-      border-color: #93c5fd;
-    }
 
     /* Barra de marcas */
     .chips-wrap {
@@ -872,9 +905,9 @@
       .hero { padding: 16px 14px 20px; }
       .main-wrap { margin: 12px auto 32px; }
       .toolbar-card { padding: 8px; }
-      .price-filter, .price-trigger, .sort-select { width: 100%; }
-      .price-trigger { justify-content: space-between; }
-      .price-popover { left: 0; right: 0; width: auto; }
+      .price-filter, .price-trigger, .sort-filter, .sort-trigger { width: 100%; }
+      .price-trigger, .sort-trigger { justify-content: space-between; }
+      .price-popover, .sort-popover { left: 0; right: 0; width: auto; }
       .chips-wrap { padding: 8px; gap: 4px; }
       .chips-wrap::before { left: 40px; width: 20px; }
       .chips-wrap::after { right: 40px; width: 20px; }
@@ -967,11 +1000,26 @@
           </div>
         </div>
 
-        <select id="sortSelect" class="sort-select" aria-label="Ordenar productos">
-          <option value="default">Ordenar: Por marca</option>
-          <option value="price-asc">Precio: Menor a mayor</option>
-          <option value="price-desc">Precio: Mayor a menor</option>
-        </select>
+        <div class="sort-filter" id="sortFilter">
+          <button class="sort-trigger" id="sortTrigger" type="button" aria-expanded="false" aria-controls="sortPopover">
+            <span id="sortTriggerText">Ordenar: Por marca</span>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="sort-popover" id="sortPopover" role="menu" aria-label="Ordenar productos">
+            <button class="sort-option is-active" type="button" role="menuitemradio" aria-checked="true" data-sort="default" data-label="Por marca">
+              <span>Por marca</span>
+              <svg class="sort-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+            </button>
+            <button class="sort-option" type="button" role="menuitemradio" aria-checked="false" data-sort="price-asc" data-label="Menor a mayor">
+              <span>Precio: Menor a mayor</span>
+              <svg class="sort-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+            </button>
+            <button class="sort-option" type="button" role="menuitemradio" aria-checked="false" data-sort="price-desc" data-label="Mayor a menor">
+              <span>Precio: Mayor a menor</span>
+              <svg class="sort-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+            </button>
+          </div>
+        </div>
       </div>
     </div>
 
@@ -1214,15 +1262,20 @@
       const priceBoundText = document.getElementById('priceBoundText');
       const priceMiniReset = document.getElementById('priceMiniReset');
 
+      const sortFilter = document.getElementById('sortFilter');
+      const sortTrigger = document.getElementById('sortTrigger');
+      const sortTriggerText = document.getElementById('sortTriggerText');
+      const sortOptions = Array.from(document.querySelectorAll('#sortPopover .sort-option'));
+
       const resetBtn = document.getElementById('resetFilters');
       const search = document.getElementById('catSearch');
-      const sortSelect = document.getElementById('sortSelect');
       const grid = document.getElementById('catalogGrid');
       const cards = Array.from(document.querySelectorAll('#catalogGrid .card'));
       const countLabel = document.getElementById('visibleCount');
       const emptyState = document.getElementById('emptyState');
 
       let activeBrand = 'ALL';
+      let activeSort = 'default';
 
       const prices = cards
         .map(c => parseFloat(c.dataset.price))
@@ -1245,21 +1298,65 @@
         if (priceBoundText) priceBoundText.textContent = `$${globalMin} – $${globalMax}`;
       }
 
-      function setPopoverOpen(open) {
+      function setPricePopoverOpen(open) {
         if (!priceFilter || !priceTrigger) return;
         priceFilter.classList.toggle('is-open', open);
         priceTrigger.setAttribute('aria-expanded', String(open));
       }
 
+      function setSortPopoverOpen(open) {
+        if (!sortFilter || !sortTrigger) return;
+        sortFilter.classList.toggle('is-open', open);
+        sortTrigger.setAttribute('aria-expanded', String(open));
+      }
+
+      function closeAllPopovers() {
+        setPricePopoverOpen(false);
+        setSortPopoverOpen(false);
+      }
+
       priceTrigger?.addEventListener('click', (e) => {
         e.stopPropagation();
-        setPopoverOpen(!priceFilter.classList.contains('is-open'));
+        const nextOpen = !priceFilter.classList.contains('is-open');
+        setSortPopoverOpen(false);
+        setPricePopoverOpen(nextOpen);
       });
+
+      sortTrigger?.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const nextOpen = !sortFilter.classList.contains('is-open');
+        setPricePopoverOpen(false);
+        setSortPopoverOpen(nextOpen);
+      });
+
+      function setSortOption(value) {
+        activeSort = value || 'default';
+        let selectedLabel = 'Por marca';
+        sortOptions.forEach(opt => {
+          const isMatch = opt.dataset.sort === activeSort;
+          opt.classList.toggle('is-active', isMatch);
+          opt.setAttribute('aria-checked', String(isMatch));
+          if (isMatch) selectedLabel = opt.dataset.label || opt.textContent.trim();
+        });
+        if (sortTriggerText) sortTriggerText.textContent = `Ordenar: ${selectedLabel}`;
+        if (sortTrigger) sortTrigger.classList.toggle('is-sorted', activeSort !== 'default');
+      }
+
+      sortOptions.forEach(opt => {
+        opt.addEventListener('click', (e) => {
+          e.stopPropagation();
+          setSortOption(opt.dataset.sort);
+          setSortPopoverOpen(false);
+          updateView();
+        });
+      });
+
       document.addEventListener('click', (e) => {
-        if (priceFilter && !priceFilter.contains(e.target)) setPopoverOpen(false);
+        if (priceFilter && !priceFilter.contains(e.target)) setPricePopoverOpen(false);
+        if (sortFilter && !sortFilter.contains(e.target)) setSortPopoverOpen(false);
       });
       document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape') setPopoverOpen(false);
+        if (e.key === 'Escape') closeAllPopovers();
       });
 
       function syncPriceSlider(changed) {
@@ -1326,7 +1423,7 @@
 
       function updateView() {
         const q = (search.value || '').trim().toLowerCase();
-        const sortBy = sortSelect.value;
+        const sortBy = activeSort;
         const minVal = priceMinInput ? parseFloat(priceMinInput.value) : globalMin;
         const maxVal = priceMaxInput ? parseFloat(priceMaxInput.value) : globalMax;
 
@@ -1385,7 +1482,8 @@
       resetBtn?.addEventListener('click', () => {
         activeBrand = 'ALL';
         search.value = '';
-        sortSelect.value = 'default';
+        setSortOption('default');
+        closeAllPopovers();
 
         if (priceMinInput && priceMaxInput) {
           priceMinInput.value = globalMin;
@@ -1398,10 +1496,11 @@
       });
 
       search.addEventListener('input', updateView);
-      sortSelect.addEventListener('change', updateView);
+      setSortOption('default');
       syncPriceSlider();
       syncChipArrows();
     })();
   </script>
 </body>
 </html>
+
