@@ -26,10 +26,12 @@
       color: var(--ink);
       -webkit-font-smoothing: antialiased;
     }
+
+    /* Hero compacto y fino */
     .hero {
-      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 55%, #0284c7 100%);
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 58%, #0284c7 100%);
       color: #fff;
-      padding: 32px 16px 44px;
+      padding: 20px 16px 46px;
       position: relative;
       overflow: hidden;
     }
@@ -37,7 +39,7 @@
       content: "";
       position: absolute;
       inset: 0;
-      background: radial-gradient(circle at 85% 20%, rgba(56, 189, 248, 0.25), transparent 50%);
+      background: radial-gradient(circle at 85% 18%, rgba(56, 189, 248, 0.24), transparent 52%);
       pointer-events: none;
     }
     .hero-inner {
@@ -46,6 +48,14 @@
       position: relative;
       z-index: 1;
     }
+    .hero-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 10px 18px;
+      margin-bottom: 14px;
+    }
     .hero-pill {
       display: inline-flex;
       align-items: center;
@@ -53,24 +63,143 @@
       background: rgba(255, 255, 255, 0.14);
       border: 1px solid rgba(255, 255, 255, 0.22);
       backdrop-filter: blur(8px);
-      padding: 5px 12px;
+      padding: 4px 11px;
       border-radius: 999px;
-      font-size: 0.78rem;
+      font-size: 0.74rem;
       font-weight: 600;
       letter-spacing: 0.02em;
-      margin-bottom: 12px;
+      margin-bottom: 7px;
     }
     .hero h1 {
-      margin: 0 0 8px;
-      font-size: clamp(1.65rem, 3.4vw, 2.5rem);
+      margin: 0 0 4px;
+      font-size: clamp(1.4rem, 2.7vw, 2.05rem);
       font-weight: 800;
       letter-spacing: -0.02em;
+      line-height: 1.15;
     }
     .hero p {
-      margin: 0 0 20px;
+      margin: 0;
       color: rgba(241, 245, 249, 0.9);
-      font-size: clamp(0.92rem, 1.5vw, 1.05rem);
-      max-width: 620px;
+      font-size: clamp(0.86rem, 1.25vw, 0.96rem);
+      max-width: 640px;
+    }
+
+    /* Slider de destacados */
+    .showcase-slider {
+      position: relative;
+      border-radius: 18px;
+      overflow: hidden;
+      background: radial-gradient(circle at 82% 28%, rgba(56, 189, 248, 0.26), transparent 45%),
+                  linear-gradient(130deg, rgba(15, 23, 42, 0.72) 0%, rgba(30, 58, 138, 0.64) 58%, rgba(3, 105, 161, 0.58) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      backdrop-filter: blur(10px);
+      color: #fff;
+      box-shadow: 0 12px 28px rgba(2, 6, 23, 0.25);
+    }
+    .showcase-viewport { overflow: hidden; touch-action: pan-y; }
+    .showcase-track { display: flex; transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1); will-change: transform; }
+    .showcase-slide {
+      flex: 0 0 100%;
+      min-height: 196px;
+      padding: 20px 54px 32px;
+      display: grid;
+      grid-template-columns: 1.35fr 0.65fr;
+      gap: 18px;
+      align-items: center;
+    }
+    .showcase-kicker {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+    }
+    .showcase-copy h2 { margin: 8px 0 4px; font-size: clamp(1.25rem, 2.3vw, 1.75rem); font-weight: 800; }
+    .showcase-copy p { margin: 0 0 14px; color: rgba(241, 245, 249, 0.88); font-size: 0.88rem; }
+    .showcase-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+    .showcase-price { font-size: 1.18rem; color: #7dd3fc; font-weight: 800; }
+    .showcase-btn {
+      text-decoration: none;
+      background: var(--wa);
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.86rem;
+      padding: 9px 15px;
+      border-radius: 10px;
+      box-shadow: 0 4px 12px rgba(22, 163, 74, 0.28);
+      transition: transform .15s ease, background-color .15s ease;
+    }
+    .showcase-btn:hover { background: #15803d; transform: translateY(-1px); }
+    .showcase-art { display: flex; justify-content: center; align-items: center; }
+    .showcase-art img {
+      max-height: 152px;
+      max-width: 100%;
+      object-fit: contain;
+      filter: drop-shadow(0 12px 22px rgba(2, 6, 23, 0.4));
+    }
+    .showcase-fallback { font-size: 3.2rem; }
+    .showcase-arrow {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      background: rgba(15, 23, 42, 0.55);
+      color: #fff;
+      font-size: 1.35rem;
+      line-height: 1;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color .15s ease;
+    }
+    .showcase-arrow:hover { background: rgba(15, 23, 42, 0.82); }
+    .showcase-arrow.prev { left: 10px; }
+    .showcase-arrow.next { right: 10px; }
+    .showcase-dots {
+      position: absolute;
+      bottom: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 7px;
+    }
+    .showcase-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      border: none;
+      padding: 0;
+      background: rgba(255, 255, 255, 0.4);
+      cursor: pointer;
+      transition: width 0.25s ease, background 0.25s ease;
+    }
+    .showcase-dot.is-active { width: 22px; background: #fff; }
+    .showcase-bar { position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: rgba(255, 255, 255, 0.15); }
+    .showcase-bar i { display: block; height: 100%; width: 0; background: #38bdf8; }
+
+    /* Contenedor principal sobre fondo claro */
+    .main-wrap {
+      max-width: 1220px;
+      margin: -28px auto 36px;
+      padding: 0 16px;
+      position: relative;
+      z-index: 2;
+    }
+
+    /* Buscador y orden en superficie blanca */
+    .toolbar-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 10px 12px;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+      margin-bottom: 12px;
     }
     .toolbar {
       display: flex;
@@ -81,7 +210,6 @@
     .search-wrap {
       position: relative;
       flex: 1 1 280px;
-      max-width: 440px;
     }
     .search-wrap svg {
       position: absolute;
@@ -93,35 +221,41 @@
     }
     .search-box {
       width: 100%;
-      padding: 12px 14px 12px 40px;
-      border: none;
+      padding: 11px 14px 11px 40px;
+      border: 1px solid var(--border);
       border-radius: 12px;
       font-family: inherit;
-      font-size: 0.95rem;
-      background: #ffffff;
+      font-size: 0.94rem;
+      background: #f8fafc;
       color: var(--ink);
-      box-shadow: 0 10px 25px rgba(2, 6, 23, 0.22);
       outline: none;
+      transition: border-color .16s ease, background-color .16s ease, box-shadow .16s ease;
+    }
+    .search-box:focus {
+      background: #ffffff;
+      border-color: #93c5fd;
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
     }
     .sort-select {
-      padding: 12px 14px;
-      border: none;
+      padding: 11px 14px;
+      border: 1px solid var(--border);
       border-radius: 12px;
       font-family: inherit;
       font-size: 0.9rem;
       font-weight: 600;
-      background: rgba(255, 255, 255, 0.95);
+      background: #f8fafc;
       color: var(--ink);
       cursor: pointer;
-      box-shadow: 0 10px 25px rgba(2, 6, 23, 0.18);
+      outline: none;
+      transition: border-color .16s ease, background-color .16s ease;
     }
-    .main-wrap {
-      max-width: 1220px;
-      margin: -22px auto 36px;
-      padding: 0 16px;
-      position: relative;
-      z-index: 2;
+    .sort-select:hover,
+    .sort-select:focus {
+      background: #ffffff;
+      border-color: #93c5fd;
     }
+
+    /* Barra de marcas */
     .chips-wrap {
       position: relative;
       background: var(--surface);
@@ -463,8 +597,17 @@
     }
     .back-top { color: #38bdf8; text-decoration: none; font-weight: 600; }
     .back-top:hover { text-decoration: underline; }
+    @media (max-width: 680px) {
+      .showcase-slide { grid-template-columns: 1fr; padding: 18px 46px 36px; text-align: center; }
+      .showcase-meta { justify-content: center; }
+      .showcase-art { order: -1; }
+      .showcase-art img { max-height: 115px; }
+    }
     @media (max-width: 540px) {
-      .hero { padding: 24px 14px 38px; }
+      .hero { padding: 16px 14px 42px; }
+      .main-wrap { margin-top: -24px; }
+      .toolbar-card { padding: 8px; }
+      .sort-select { width: 100%; }
       .chips-wrap { padding: 8px; gap: 4px; }
       .chips-wrap::before { left: 40px; width: 20px; }
       .chips-wrap::after { right: 40px; width: 20px; }
@@ -487,9 +630,133 @@
 <body id="top">
   <header class="hero">
     <div class="hero-inner">
-      <div class="hero-pill">⚡ Equipos Nuevos · Entrega Rápida · Garantía</div>
-      <h1>Catálogo de Dispositivos Móviles</h1>
-      <p>Explora los modelos disponibles por marca y capacidad. Haz clic en cualquier equipo para consultar colores y coordinar tu pedido directo por WhatsApp.</p>
+      <div class="hero-head">
+        <div>
+          <div class="hero-pill">⚡ Equipos Nuevos · Entrega Rápida · Garantía</div>
+          <h1>Catálogo de Dispositivos Móviles</h1>
+          <p>Explora los modelos disponibles por marca y capacidad. Haz clic en cualquier equipo para consultar colores y coordinar tu pedido directo por WhatsApp.</p>
+        </div>
+      </div>
+
+      
+      
+      
+      <section class="showcase-slider" id="showcaseSlider" aria-label="Destacados del catálogo">
+        <div class="showcase-viewport" id="showcaseViewport">
+          <div class="showcase-track" id="showcaseTrack">
+            
+            <article class="showcase-slide">
+              <div class="showcase-copy">
+                <span class="showcase-kicker">Selección destacada · Hotwav</span>
+                <h2>HOTWAV X100 GT (8+256Gb)</h2>
+                <p>Color: Sunset Orange · HOTWAV X100 GT (8+256Gb)</p>
+                <div class="showcase-meta">
+                  <strong class="showcase-price">$170.77 USD</strong>
+                  <a class="showcase-btn" href="https://wa.me/5352725002?text=Hola%2C%20me%20interesa%20el%20HOTWAV%20X100%20GT%20%288%2B256Gb%29%20en%20color%20Sunset%20Orange%20%28%24170.77%29.%20%C2%BFSigue%20disponible%3F" target="_blank" rel="noopener">Pedir por WhatsApp</a>
+                </div>
+              </div>
+              <div class="showcase-art">
+                
+                <img src="./assets/img/hotwav-x100-gt-8-256gb-sunset-orange.webp" alt="HOTWAV X100 GT (8+256Gb)" loading="eager">
+                
+              </div>
+            </article>
+            
+            <article class="showcase-slide">
+              <div class="showcase-copy">
+                <span class="showcase-kicker">Selección destacada · Hotwav</span>
+                <h2>HOTWAV Note 18 GT (8+256Gb)</h2>
+                <p>Color: Titan Gold · HOTWAV Note 18 GT (8+256Gb)</p>
+                <div class="showcase-meta">
+                  <strong class="showcase-price">$175.97 USD</strong>
+                  <a class="showcase-btn" href="https://wa.me/5352725002?text=Hola%2C%20me%20interesa%20el%20HOTWAV%20Note%2018%20GT%20%288%2B256Gb%29%20en%20color%20Titan%20Gold%20%28%24175.97%29.%20%C2%BFSigue%20disponible%3F" target="_blank" rel="noopener">Pedir por WhatsApp</a>
+                </div>
+              </div>
+              <div class="showcase-art">
+                
+                <img src="./assets/img/hotwav-note-18-gt-8-256gb-titan-gold.webp" alt="HOTWAV Note 18 GT (8+256Gb)" loading="eager">
+                
+              </div>
+            </article>
+            
+            <article class="showcase-slide">
+              <div class="showcase-copy">
+                <span class="showcase-kicker">Selección destacada · Invens</span>
+                <h2>INVENS Air 1 (4+64Gb)</h2>
+                <p>Color: Orange · INVENS Air 1 (4+64Gb)</p>
+                <div class="showcase-meta">
+                  <strong class="showcase-price">$106.49 USD</strong>
+                  <a class="showcase-btn" href="https://wa.me/5352725002?text=Hola%2C%20me%20interesa%20el%20INVENS%20Air%201%20%284%2B64Gb%29%20en%20color%20Orange%20%28%24106.49%29.%20%C2%BFSigue%20disponible%3F" target="_blank" rel="noopener">Pedir por WhatsApp</a>
+                </div>
+              </div>
+              <div class="showcase-art">
+                
+                <img src="./assets/img/invens-air-1-4-64gb-orange.webp" alt="INVENS Air 1 (4+64Gb)" loading="eager">
+                
+              </div>
+            </article>
+            
+            <article class="showcase-slide">
+              <div class="showcase-copy">
+                <span class="showcase-kicker">Selección destacada · Invens</span>
+                <h2>INVENS Air 1 (4+128Gb)</h2>
+                <p>Color: Orange · INVENS Air 1 (4+128Gb)</p>
+                <div class="showcase-meta">
+                  <strong class="showcase-price">$120.77 USD</strong>
+                  <a class="showcase-btn" href="https://wa.me/5352725002?text=Hola%2C%20me%20interesa%20el%20INVENS%20Air%201%20%284%2B128Gb%29%20en%20color%20Orange%20%28%24120.77%29.%20%C2%BFSigue%20disponible%3F" target="_blank" rel="noopener">Pedir por WhatsApp</a>
+                </div>
+              </div>
+              <div class="showcase-art">
+                
+                <img src="./assets/img/invens-air-1-4-128gb-orange.webp" alt="INVENS Air 1 (4+128Gb)" loading="eager">
+                
+              </div>
+            </article>
+            
+            <article class="showcase-slide">
+              <div class="showcase-copy">
+                <span class="showcase-kicker">Selección destacada · Invens</span>
+                <h2>INVENS Ultra S26 (4+128Gb)</h2>
+                <p>Color: Black · INVENS Ultra S26 (4+128Gb)</p>
+                <div class="showcase-meta">
+                  <strong class="showcase-price">$132.20 USD</strong>
+                  <a class="showcase-btn" href="https://wa.me/5352725002?text=Hola%2C%20me%20interesa%20el%20INVENS%20Ultra%20S26%20%284%2B128Gb%29%20en%20color%20Black%20%28%24132.20%29.%20%C2%BFSigue%20disponible%3F" target="_blank" rel="noopener">Pedir por WhatsApp</a>
+                </div>
+              </div>
+              <div class="showcase-art">
+                
+                <img src="./assets/img/invens-ultra-s26-4-128gb-black.webp" alt="INVENS Ultra S26 (4+128Gb)" loading="eager">
+                
+              </div>
+            </article>
+            
+          </div>
+        </div>
+        
+        <button class="showcase-arrow prev" id="showcasePrev" type="button" aria-label="Anterior">‹</button>
+        <button class="showcase-arrow next" id="showcaseNext" type="button" aria-label="Siguiente">›</button>
+        <div class="showcase-dots" id="showcaseDots">
+          
+          <button class="showcase-dot is-active" type="button" data-slide="0" aria-label="Slide 1"></button>
+          
+          <button class="showcase-dot" type="button" data-slide="1" aria-label="Slide 2"></button>
+          
+          <button class="showcase-dot" type="button" data-slide="2" aria-label="Slide 3"></button>
+          
+          <button class="showcase-dot" type="button" data-slide="3" aria-label="Slide 4"></button>
+          
+          <button class="showcase-dot" type="button" data-slide="4" aria-label="Slide 5"></button>
+          
+        </div>
+        <div class="showcase-bar"><i id="showcaseProgress"></i></div>
+        
+      </section>
+      
+    </div>
+  </header>
+
+  <main class="main-wrap">
+    <div class="toolbar-card">
       <div class="toolbar">
         <div class="search-wrap">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
@@ -502,9 +769,7 @@
         </select>
       </div>
     </div>
-  </header>
 
-  <main class="main-wrap">
     <div class="chips-wrap" id="chipsWrap">
       <button class="chips-nav prev" id="chipsPrev" type="button" aria-label="Marcas anteriores" disabled>
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
@@ -1759,6 +2024,55 @@
 
   <script>
     (function() {
+      const root = document.getElementById('showcaseSlider');
+      const track = document.getElementById('showcaseTrack');
+      const viewport = document.getElementById('showcaseViewport');
+      const dots = Array.from(document.querySelectorAll('#showcaseDots .showcase-dot'));
+      const prev = document.getElementById('showcasePrev');
+      const next = document.getElementById('showcaseNext');
+      const bar = document.getElementById('showcaseProgress');
+      if (root && track && dots.length > 1) {
+        const total = dots.length;
+        const duration = 5000;
+        let idx = 0;
+        let elapsed = 0;
+        let paused = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        let touchStartX = 0;
+
+        function render(target) {
+          idx = (target + total) % total;
+          track.style.transform = `translate3d(-${idx * 100}%, 0, 0)`;
+          dots.forEach((d, i) => d.classList.toggle('is-active', i === idx));
+          elapsed = 0;
+          if (bar) bar.style.width = '0%';
+        }
+
+        prev?.addEventListener('click', () => render(idx - 1));
+        next?.addEventListener('click', () => render(idx + 1));
+        dots.forEach(d => d.addEventListener('click', () => render(Number(d.dataset.slide))));
+        root.addEventListener('mouseenter', () => { paused = true; });
+        root.addEventListener('mouseleave', () => { paused = false; });
+        root.addEventListener('focusin', () => { paused = true; });
+        root.addEventListener('focusout', () => { paused = false; });
+        root.addEventListener('keydown', e => {
+          if (e.key === 'ArrowLeft') render(idx - 1);
+          if (e.key === 'ArrowRight') render(idx + 1);
+        });
+        viewport?.addEventListener('touchstart', e => { touchStartX = e.touches[0].clientX; paused = true; }, { passive: true });
+        viewport?.addEventListener('touchend', e => {
+          const dx = e.changedTouches[0].clientX - touchStartX;
+          if (Math.abs(dx) > 45) render(idx + (dx < 0 ? 1 : -1));
+          paused = false;
+        }, { passive: true });
+
+        setInterval(() => {
+          if (paused) return;
+          elapsed += 100;
+          if (bar) bar.style.width = `${Math.min(100, (elapsed / duration) * 100)}%`;
+          if (elapsed >= duration) render(idx + 1);
+        }, 100);
+      }
+
       const chipsWrap = document.getElementById('chipsWrap');
       const chipsBar = document.getElementById('brandChips');
       const prevBtn = document.getElementById('chipsPrev');
