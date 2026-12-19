@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  {% set seo_title = store_tagline %}
-  {% set seo_desc = store_description | default('Catálogo de ' ~ (products | length) ~ ' equipos nuevos disponibles. Explora modelos de ' ~ (brands | map(attribute='name') | list | join(', ')) ~ '. Entrega rápida, garantía y pedidos directos por WhatsApp.') %}
+  {% set seo_title = store_tagline ~ ' | Celulares nuevos con entrega rápida' %}
+  {% set seo_desc = store_description | default('Catálogo de ' ~ (products | length) ~ ' celulares y tablets nuevos. Marcas como Samsung, Xiaomi, HOTWAV, Alcatel y más. Precios en USD, garantía y pedidos directos por WhatsApp.') %}
   {% set base_url = (site_url | default('')) | trim %}
   {% set first_img = (products | selectattr('img') | map(attribute='img') | first | default('')) %}
   {% set raw_og_img = og_image | default(first_img) %}
