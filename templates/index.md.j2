@@ -31,7 +31,7 @@
     .hero {
       background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 58%, #0284c7 100%);
       color: #fff;
-      padding: 20px 16px 46px;
+      padding: 18px 16px 24px;
       position: relative;
       overflow: hidden;
     }
@@ -54,7 +54,7 @@
       align-items: flex-end;
       justify-content: space-between;
       gap: 10px 18px;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
     .hero-pill {
       display: inline-flex;
@@ -68,11 +68,11 @@
       font-size: 0.74rem;
       font-weight: 600;
       letter-spacing: 0.02em;
-      margin-bottom: 7px;
+      margin-bottom: 6px;
     }
     .hero h1 {
       margin: 0 0 4px;
-      font-size: clamp(1.4rem, 2.7vw, 2.05rem);
+      font-size: clamp(1.35rem, 2.5vw, 1.95rem);
       font-weight: 800;
       letter-spacing: -0.02em;
       line-height: 1.15;
@@ -80,7 +80,7 @@
     .hero p {
       margin: 0;
       color: rgba(241, 245, 249, 0.9);
-      font-size: clamp(0.86rem, 1.25vw, 0.96rem);
+      font-size: clamp(0.85rem, 1.2vw, 0.95rem);
       max-width: 640px;
     }
 
@@ -100,8 +100,8 @@
     .showcase-track { display: flex; transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1); will-change: transform; }
     .showcase-slide {
       flex: 0 0 100%;
-      min-height: 196px;
-      padding: 20px 54px 32px;
+      min-height: 188px;
+      padding: 18px 54px 30px;
       display: grid;
       grid-template-columns: 1.35fr 0.65fr;
       gap: 18px;
@@ -134,7 +134,7 @@
     .showcase-btn:hover { background: #15803d; transform: translateY(-1px); }
     .showcase-art { display: flex; justify-content: center; align-items: center; }
     .showcase-art img {
-      max-height: 152px;
+      max-height: 148px;
       max-width: 100%;
       object-fit: contain;
       filter: drop-shadow(0 12px 22px rgba(2, 6, 23, 0.4));
@@ -183,10 +183,10 @@
     .showcase-bar { position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: rgba(255, 255, 255, 0.15); }
     .showcase-bar i { display: block; height: 100%; width: 0; background: #38bdf8; }
 
-    /* Contenedor principal sobre fondo claro */
+    /* Contenedor principal completamente fuera del relleno azul */
     .main-wrap {
       max-width: 1220px;
-      margin: -28px auto 36px;
+      margin: 14px auto 36px;
       padding: 0 16px;
       position: relative;
       z-index: 2;
@@ -198,7 +198,7 @@
       border: 1px solid var(--border);
       border-radius: 16px;
       padding: 10px 12px;
-      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.05);
       margin-bottom: 12px;
     }
     .toolbar {
@@ -262,7 +262,7 @@
       border: 1px solid var(--border);
       border-radius: 16px;
       padding: 10px;
-      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.05);
       display: flex;
       align-items: center;
       gap: 6px;
@@ -604,8 +604,8 @@
       .showcase-art img { max-height: 115px; }
     }
     @media (max-width: 540px) {
-      .hero { padding: 16px 14px 42px; }
-      .main-wrap { margin-top: -24px; }
+      .hero { padding: 16px 14px 20px; }
+      .main-wrap { margin: 12px auto 32px; }
       .toolbar-card { padding: 8px; }
       .sort-select { width: 100%; }
       .chips-wrap { padding: 8px; gap: 4px; }
