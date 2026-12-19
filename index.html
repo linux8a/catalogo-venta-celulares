@@ -16,7 +16,7 @@
   <meta name="description" content="Catálogo de 40 equipos nuevos disponibles. Explora modelos de Alcatel, BLU, Clovertek, Cubot, Generica / Android, Honor, Hotwav, Invens, Lenovo, Motorola, Poco, Samsung, Sky, TCL, Teclast, Tecno, Xiaomi / Redmi, iTel. Entrega rápida, garantía y pedidos directos por WhatsApp.">
   
 
-  <!-- Open Graph (WhatsApp, Facebook, Telegram) -->
+  <!-- Open Graph -->
   <meta property="og:type" content="website">
   <meta property="og:locale" content="es_ES">
   <meta property="og:site_name" content="Catálogo de Dispositivos Móviles">
@@ -36,10 +36,9 @@
   <meta name="twitter:image" content="./assets/img/alcatel-1-1-16gb-volcano-black.webp">
   
 
-  <!-- Color de barra en navegadores móviles -->
   <meta name="theme-color" content="#0f172a">
 
-  <!-- Datos estructurados JSON-LD (ItemList + Product) -->
+  <!-- JSON-LD -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -954,7 +953,7 @@
       -webkit-font-smoothing: antialiased;
     }
 
-    /* Hero compacto y fino */
+    /* Hero */
     .hero {
       background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 58%, #0284c7 100%);
       color: #fff;
@@ -1011,7 +1010,7 @@
       max-width: 640px;
     }
 
-    /* Slider de destacados */
+    /* Showcase slider */
     .showcase-slider {
       position: relative;
       border-radius: 18px;
@@ -1110,7 +1109,6 @@
     .showcase-bar { position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: rgba(255, 255, 255, 0.15); }
     .showcase-bar i { display: block; height: 100%; width: 0; background: #38bdf8; }
 
-    /* Contenedor principal */
     .main-wrap {
       max-width: 1220px;
       margin: 14px auto 36px;
@@ -1136,6 +1134,8 @@
       gap: 10px;
       align-items: center;
     }
+
+    /* ========== BÚSQUEDA MEJORADA ========== */
     .search-wrap {
       position: relative;
       flex: 1 1 260px;
@@ -1147,6 +1147,7 @@
       transform: translateY(-50%);
       color: #64748b;
       pointer-events: none;
+      z-index: 2;
     }
     .search-box {
       width: 100%;
@@ -1165,8 +1166,59 @@
       border-color: #93c5fd;
       box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
     }
+    .search-suggestions {
+      position: absolute;
+      top: calc(100% + 6px);
+      left: 0;
+      right: 0;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.14);
+      max-height: 280px;
+      overflow-y: auto;
+      z-index: 50;
+      padding: 6px;
+    }
+    .search-suggestion {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      width: 100%;
+      padding: 10px 12px;
+      border: none;
+      background: transparent;
+      border-radius: 10px;
+      text-align: left;
+      font-family: inherit;
+      font-size: 0.9rem;
+      color: var(--ink);
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+    .search-suggestion:hover,
+    .search-suggestion.is-active {
+      background: #f1f5f9;
+    }
+    .search-suggestion .brand {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--muted);
+      min-width: 70px;
+    }
+    .search-suggestion .model {
+      font-weight: 600;
+      flex: 1;
+    }
+    .search-suggestion mark,
+    .card mark {
+      background: #fef08a;
+      color: inherit;
+      padding: 0 2px;
+      border-radius: 3px;
+    }
 
-    /* Filtros de precio y orden */
+    /* Filtros precio y orden */
     .price-filter,
     .sort-filter {
       position: relative;
@@ -1253,9 +1305,7 @@
       cursor: pointer;
       transition: background-color .14s ease, color .14s ease;
     }
-    .sort-option:hover {
-      background: #f1f5f9;
-    }
+    .sort-option:hover { background: #f1f5f9; }
     .sort-option.is-active {
       background: #eff6ff;
       color: #1d4ed8;
@@ -1269,9 +1319,7 @@
       color: var(--accent);
       transition: opacity .14s ease;
     }
-    .sort-option.is-active .sort-check {
-      opacity: 1;
-    }
+    .sort-option.is-active .sort-check { opacity: 1; }
     .price-popover-head {
       display: flex;
       justify-content: space-between;
@@ -1279,10 +1327,7 @@
       margin-bottom: 10px;
       font-size: 0.8rem;
     }
-    .price-popover-head span {
-      color: var(--muted);
-      font-weight: 600;
-    }
+    .price-popover-head span { color: var(--muted); font-weight: 600; }
     .price-popover-head strong {
       color: var(--ink);
       font-weight: 800;
@@ -1296,8 +1341,7 @@
     }
     .range-track {
       position: absolute;
-      left: 0;
-      right: 0;
+      left: 0; right: 0;
       height: 4px;
       border-radius: 999px;
       background: #e2e8f0;
@@ -1320,20 +1364,13 @@
       appearance: none;
       pointer-events: none;
     }
-    .range-input::-webkit-slider-runnable-track {
-      height: 4px;
-      background: transparent;
-    }
-    .range-input::-moz-range-track {
-      height: 4px;
-      background: transparent;
-    }
+    .range-input::-webkit-slider-runnable-track { height: 4px; background: transparent; }
+    .range-input::-moz-range-track { height: 4px; background: transparent; }
     .range-input::-webkit-slider-thumb {
       -webkit-appearance: none;
       appearance: none;
       pointer-events: auto;
-      width: 16px;
-      height: 16px;
+      width: 16px; height: 16px;
       margin-top: -6px;
       border-radius: 50%;
       background: #fff;
@@ -1342,14 +1379,10 @@
       cursor: grab;
       transition: transform .12s ease;
     }
-    .range-input::-webkit-slider-thumb:active {
-      cursor: grabbing;
-      transform: scale(1.15);
-    }
+    .range-input::-webkit-slider-thumb:active { cursor: grabbing; transform: scale(1.15); }
     .range-input::-moz-range-thumb {
       pointer-events: auto;
-      width: 16px;
-      height: 16px;
+      width: 16px; height: 16px;
       border-radius: 50%;
       background: #fff;
       border: 2.5px solid var(--accent);
@@ -1376,7 +1409,7 @@
     }
     .price-mini-reset:hover { text-decoration: underline; }
 
-    /* Barra de marcas */
+    /* Chips de marcas */
     .chips-wrap {
       position: relative;
       background: var(--surface);
@@ -1393,8 +1426,7 @@
     .chips-wrap::after {
       content: "";
       position: absolute;
-      top: 10px;
-      bottom: 10px;
+      top: 10px; bottom: 10px;
       width: 28px;
       pointer-events: none;
       z-index: 2;
@@ -1424,8 +1456,7 @@
     .chips-bar::-webkit-scrollbar { display: none; }
     .chips-nav {
       flex: 0 0 auto;
-      width: 36px;
-      height: 36px;
+      width: 36px; height: 36px;
       border-radius: 999px;
       border: 1px solid var(--border);
       background: #f8fafc;
@@ -1442,9 +1473,7 @@
       border-color: #93c5fd;
       color: var(--accent);
     }
-    .chips-nav:active:not(:disabled) {
-      transform: scale(0.94);
-    }
+    .chips-nav:active:not(:disabled) { transform: scale(0.94); }
     .chips-nav:disabled {
       opacity: 0.32;
       cursor: default;
@@ -1518,6 +1547,7 @@
       color: var(--accent);
       background: #eff6ff;
     }
+
     .grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(245px, 1fr));
@@ -1561,8 +1591,7 @@
     }
     .stock-dot::before {
       content: "";
-      width: 7px;
-      height: 7px;
+      width: 7px; height: 7px;
       border-radius: 50%;
       background: #22c55e;
     }
@@ -1686,10 +1715,7 @@
       text-decoration: none;
       border-radius: 50%;
       box-shadow: 0 3px 12px rgba(22, 163, 74, 0.22);
-      transition: 
-        transform 0.22s ease,
-        box-shadow 0.22s ease,
-        background-color 0.22s ease;
+      transition: transform 0.22s ease, box-shadow 0.22s ease, background-color 0.22s ease;
       animation:
         fabEntrance 0.55s cubic-bezier(0.22, 1, 0.36, 1) 1s both,
         fabPulse 3.6s ease-in-out 2.2s infinite;
@@ -1700,33 +1726,18 @@
       box-shadow: 0 5px 16px rgba(22, 163, 74, 0.32);
       animation-play-state: paused;
     }
-    .fab-wa span {
-      display: none !important;
-    }
-    .fab-wa svg {
-      width: 20px;
-      height: 20px;
-    }
+    .fab-wa span { display: none !important; }
+    .fab-wa svg { width: 20px; height: 20px; }
     @keyframes fabEntrance {
-      from {
-        opacity: 0;
-        transform: scale(0.45) translateY(18px);
-      }
-      to {
-        opacity: 1;
-        transform: scale(1) translateY(0);
-      }
+      from { opacity: 0; transform: scale(0.45) translateY(18px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
     }
     @keyframes fabPulse {
-      0%, 100% {
-        box-shadow: 0 3px 12px rgba(22, 163, 74, 0.22);
-      }
-      50% {
-        box-shadow: 0 3px 18px rgba(22, 163, 74, 0.38);
-      }
+      0%, 100% { box-shadow: 0 3px 12px rgba(22, 163, 74, 0.22); }
+      50% { box-shadow: 0 3px 18px rgba(22, 163, 74, 0.38); }
     }
-    /* ============================================ */
 
+    /* Footer */
     .site-footer {
       background: #0f172a;
       color: #e2e8f0;
@@ -2178,7 +2189,8 @@
       <div class="toolbar">
         <div class="search-wrap">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-          <input id="catSearch" class="search-box" type="search" placeholder="Buscar por marca, modelo o memoria (ej. 128 GB)...">
+          <input id="catSearch" class="search-box" type="search" placeholder="Buscar por marca, modelo o memoria (ej. 128 GB)..." autocomplete="off">
+          <div class="search-suggestions" id="searchSuggestions" hidden></div>
         </div>
 
         <div class="price-filter" id="priceFilter">
@@ -3485,6 +3497,7 @@
 
   <script>
     (function() {
+      /* ========== SHOWCASE SLIDER ========== */
       const root = document.getElementById('showcaseSlider');
       const track = document.getElementById('showcaseTrack');
       const viewport = document.getElementById('showcaseViewport');
@@ -3493,20 +3506,17 @@
       const next = document.getElementById('showcaseNext');
       const bar = document.getElementById('showcaseProgress');
       const dataEl = document.getElementById('showcaseData');
-
       const TWO_HOURS_MS = 2 * 60 * 60 * 1000;
 
       function seededRandom(seed) {
         let a = seed >>> 0;
         return function() {
-          a |= 0;
-          a = (a + 0x6D2B79F5) | 0;
+          a |= 0; a = (a + 0x6D2B79F5) | 0;
           let t = Math.imul(a ^ (a >>> 15), 1 | a);
           t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
           return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
         };
       }
-
       function pickSlidesForWindow(pool, count, slot) {
         const arr = [...pool];
         const rand = seededRandom(slot);
@@ -3516,22 +3526,16 @@
         }
         return arr.slice(0, Math.min(count, arr.length));
       }
-
       function escapeHtml(str) {
         return String(str ?? '')
-          .replace(/&/g, '&amp;')
-          .replace(/</g, '&lt;')
-          .replace(/>/g, '&gt;')
-          .replace(/"/g, '&quot;');
+          .replace(/&/g, '&amp;').replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
       }
 
       if (root && track && dotsWrap && dataEl) {
         const pool = JSON.parse(dataEl.textContent || '[]');
         const duration = 5000;
-        let idx = 0;
-        let elapsed = 0;
-        let total = 0;
-        let dots = [];
+        let idx = 0, elapsed = 0, total = 0, dots = [];
         let paused = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
         let touchStartX = 0;
 
@@ -3547,9 +3551,7 @@
         function buildSlides() {
           const slot = Math.floor(Date.now() / TWO_HOURS_MS);
           const slides = pickSlidesForWindow(pool, 5, slot);
-          total = slides.length;
-          idx = 0;
-          elapsed = 0;
+          total = slides.length; idx = 0; elapsed = 0;
 
           track.innerHTML = slides.map(p => `
             <article class="showcase-slide">
@@ -3563,10 +3565,7 @@
                 </div>
               </div>
               <div class="showcase-art">
-                ${p.img
-                  ? `<img src="${escapeHtml(p.img)}" alt="${escapeHtml(p.model)}" loading="eager">`
-                  : `<span class="showcase-fallback">📱</span>`
-                }
+                ${p.img ? `<img src="${escapeHtml(p.img)}" alt="${escapeHtml(p.model)}" loading="eager">` : `<span class="showcase-fallback">📱</span>`}
               </div>
             </article>
           `).join('');
@@ -3578,7 +3577,6 @@
           dotsWrap.innerHTML = multi
             ? slides.map((_, i) => `<button class="showcase-dot${i === 0 ? ' is-active' : ''}" type="button" data-slide="${i}" aria-label="Slide ${i + 1}"></button>`).join('')
             : '';
-
           dots = Array.from(dotsWrap.querySelectorAll('.showcase-dot'));
           dots.forEach(d => d.addEventListener('click', () => render(Number(d.dataset.slide))));
           render(0);
@@ -3588,7 +3586,6 @@
         }
 
         buildSlides();
-
         prev?.addEventListener('click', () => render(idx - 1));
         next?.addEventListener('click', () => render(idx + 1));
         root.addEventListener('mouseenter', () => { paused = true; });
@@ -3614,6 +3611,7 @@
         }, 100);
       }
 
+      /* ========== FILTROS Y BÚSQUEDA ========== */
       const chipsWrap = document.getElementById('chipsWrap');
       const chipsBar = document.getElementById('brandChips');
       const prevBtn = document.getElementById('chipsPrev');
@@ -3636,7 +3634,8 @@
       const sortOptions = Array.from(document.querySelectorAll('#sortPopover .sort-option'));
 
       const resetBtn = document.getElementById('resetFilters');
-      const search = document.getElementById('catSearch');
+      const searchInput = document.getElementById('catSearch');
+      const suggestionsBox = document.getElementById('searchSuggestions');
       const grid = document.getElementById('catalogGrid');
       const cards = Array.from(document.querySelectorAll('#catalogGrid .card'));
       const countLabel = document.getElementById('visibleCount');
@@ -3644,26 +3643,90 @@
 
       let activeBrand = 'ALL';
       let activeSort = 'default';
+      let activeSuggestionIndex = -1;
 
-      const prices = cards
-        .map(c => parseFloat(c.dataset.price))
-        .filter(n => Number.isFinite(n));
+      const prices = cards.map(c => parseFloat(c.dataset.price)).filter(n => Number.isFinite(n));
       const globalMin = prices.length ? Math.floor(Math.min(...prices)) : 0;
       const globalMax = prices.length ? Math.ceil(Math.max(...prices)) : 1000;
 
       if (priceMinInput && priceMaxInput) {
-        if (globalMin === globalMax && priceFilter) {
-          priceFilter.style.display = 'none';
-        }
-        priceMinInput.min = globalMin;
-        priceMinInput.max = globalMax;
-        priceMinInput.value = globalMin;
-
-        priceMaxInput.min = globalMin;
-        priceMaxInput.max = globalMax;
-        priceMaxInput.value = globalMax;
-
+        if (globalMin === globalMax && priceFilter) priceFilter.style.display = 'none';
+        priceMinInput.min = globalMin; priceMinInput.max = globalMax; priceMinInput.value = globalMin;
+        priceMaxInput.min = globalMin; priceMaxInput.max = globalMax; priceMaxInput.value = globalMax;
         if (priceBoundText) priceBoundText.textContent = `$${globalMin} – $${globalMax}`;
+      }
+
+      // Lista de productos para sugerencias
+      const productList = cards.map(card => {
+        const model = card.querySelector('.model')?.textContent?.trim() || '';
+        const brand = card.dataset.brand || '';
+        const searchText = card.dataset.search || '';
+        return { card, model, brand, searchText };
+      });
+
+      function highlightText(text, query) {
+        if (!query) return text;
+        const regex = new RegExp(`(${query.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')})`, 'gi');
+        return text.replace(regex, '<mark>$1</mark>');
+      }
+
+      function clearHighlights() {
+        document.querySelectorAll('.card mark').forEach(mark => {
+          const parent = mark.parentNode;
+          parent.replaceChild(document.createTextNode(mark.textContent), mark);
+          parent.normalize();
+        });
+      }
+
+      function applyHighlights(query) {
+        clearHighlights();
+        if (!query || query.length < 2) return;
+        cards.forEach(card => {
+          if (card.style.display === 'none') return;
+          const modelEl = card.querySelector('.model');
+          const pills = card.querySelectorAll('.spec-pill');
+          if (modelEl) modelEl.innerHTML = highlightText(modelEl.textContent, query);
+          pills.forEach(pill => { pill.innerHTML = highlightText(pill.textContent, query); });
+        });
+      }
+
+      function showSuggestions(query) {
+        if (!query || query.length < 1) {
+          suggestionsBox.hidden = true;
+          suggestionsBox.innerHTML = '';
+          activeSuggestionIndex = -1;
+          return;
+        }
+        const q = query.toLowerCase();
+        const matches = productList
+          .filter(p => p.searchText.includes(q) || p.model.toLowerCase().includes(q) || p.brand.toLowerCase().includes(q))
+          .slice(0, 8);
+
+        if (matches.length === 0) {
+          suggestionsBox.hidden = true;
+          suggestionsBox.innerHTML = '';
+          return;
+        }
+
+        suggestionsBox.innerHTML = matches.map((p, i) => `
+          <button type="button" class="search-suggestion" data-index="${i}">
+            <span class="brand">${p.brand}</span>
+            <span class="model">${highlightText(p.model, query)}</span>
+          </button>
+        `).join('');
+        suggestionsBox.hidden = false;
+        activeSuggestionIndex = -1;
+
+        suggestionsBox.querySelectorAll('.search-suggestion').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const idx = Number(btn.dataset.index);
+            const selected = matches[idx];
+            searchInput.value = selected.model;
+            suggestionsBox.hidden = true;
+            updateView();
+            applyHighlights(selected.model);
+          });
+        });
       }
 
       function setPricePopoverOpen(open) {
@@ -3671,13 +3734,11 @@
         priceFilter.classList.toggle('is-open', open);
         priceTrigger.setAttribute('aria-expanded', String(open));
       }
-
       function setSortPopoverOpen(open) {
         if (!sortFilter || !sortTrigger) return;
         sortFilter.classList.toggle('is-open', open);
         sortTrigger.setAttribute('aria-expanded', String(open));
       }
-
       function closeAllPopovers() {
         setPricePopoverOpen(false);
         setSortPopoverOpen(false);
@@ -3689,7 +3750,6 @@
         setSortPopoverOpen(false);
         setPricePopoverOpen(nextOpen);
       });
-
       sortTrigger?.addEventListener('click', (e) => {
         e.stopPropagation();
         const nextOpen = !sortFilter.classList.contains('is-open');
@@ -3722,43 +3782,37 @@
       document.addEventListener('click', (e) => {
         if (priceFilter && !priceFilter.contains(e.target)) setPricePopoverOpen(false);
         if (sortFilter && !sortFilter.contains(e.target)) setSortPopoverOpen(false);
+        if (!searchInput.contains(e.target) && !suggestionsBox.contains(e.target)) {
+          suggestionsBox.hidden = true;
+        }
       });
       document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape') closeAllPopovers();
+        if (e.key === 'Escape') {
+          closeAllPopovers();
+          suggestionsBox.hidden = true;
+        }
       });
 
       function syncPriceSlider(changed) {
         if (!priceMinInput || !priceMaxInput) return;
         let minVal = parseFloat(priceMinInput.value);
         let maxVal = parseFloat(priceMaxInput.value);
-
         if (minVal > maxVal) {
-          if (changed === 'min') {
-            minVal = maxVal;
-            priceMinInput.value = minVal;
-          } else {
-            maxVal = minVal;
-            priceMaxInput.value = maxVal;
-          }
+          if (changed === 'min') { minVal = maxVal; priceMinInput.value = minVal; }
+          else { maxVal = minVal; priceMaxInput.value = maxVal; }
         }
-
         const span = Math.max(1, globalMax - globalMin);
         const leftPct = ((minVal - globalMin) / span) * 100;
         const rightPct = ((maxVal - globalMin) / span) * 100;
-
         if (priceRangeFill) {
           priceRangeFill.style.left = `${leftPct}%`;
           priceRangeFill.style.width = `${Math.max(0, rightPct - leftPct)}%`;
         }
-        if (priceRangeLabel) {
-          priceRangeLabel.textContent = `$${Math.round(minVal)} – $${Math.round(maxVal)}`;
-        }
+        if (priceRangeLabel) priceRangeLabel.textContent = `$${Math.round(minVal)} – $${Math.round(maxVal)}`;
         const filtered = minVal > globalMin || maxVal < globalMax;
         if (priceTrigger) priceTrigger.classList.toggle('is-filtered', filtered);
         if (priceTriggerText) {
-          priceTriggerText.textContent = filtered
-            ? `$${Math.round(minVal)} – $${Math.round(maxVal)}`
-            : 'Precio: Todo';
+          priceTriggerText.textContent = filtered ? `$${Math.round(minVal)} – $${Math.round(maxVal)}` : 'Precio: Todo';
         }
       }
 
@@ -3768,7 +3822,6 @@
         const current = chipsBar.scrollLeft;
         const canPrev = current > 2;
         const canNext = current < maxScroll - 2;
-
         prevBtn.disabled = !canPrev;
         nextBtn.disabled = !canNext;
         chipsWrap.classList.toggle('can-prev', canPrev);
@@ -3790,7 +3843,7 @@
       }
 
       function updateView() {
-        const q = (search.value || '').trim().toLowerCase();
+        const q = (searchInput.value || '').trim().toLowerCase();
         const sortBy = activeSort;
         const minVal = priceMinInput ? parseFloat(priceMinInput.value) : globalMin;
         const maxVal = priceMaxInput ? parseFloat(priceMaxInput.value) : globalMax;
@@ -3821,6 +3874,37 @@
         emptyState.style.display = visible === 0 ? 'block' : 'none';
       }
 
+      // Eventos de búsqueda
+      searchInput.addEventListener('input', () => {
+        const query = searchInput.value.trim();
+        showSuggestions(query);
+        updateView();
+        applyHighlights(query);
+      });
+
+      searchInput.addEventListener('keydown', (e) => {
+        const items = suggestionsBox.querySelectorAll('.search-suggestion');
+        if (!items.length || suggestionsBox.hidden) return;
+
+        if (e.key === 'ArrowDown') {
+          e.preventDefault();
+          activeSuggestionIndex = (activeSuggestionIndex + 1) % items.length;
+          items.forEach((el, i) => el.classList.toggle('is-active', i === activeSuggestionIndex));
+        }
+        if (e.key === 'ArrowUp') {
+          e.preventDefault();
+          activeSuggestionIndex = (activeSuggestionIndex - 1 + items.length) % items.length;
+          items.forEach((el, i) => el.classList.toggle('is-active', i === activeSuggestionIndex));
+        }
+        if (e.key === 'Enter' && activeSuggestionIndex >= 0) {
+          e.preventDefault();
+          items[activeSuggestionIndex].click();
+        }
+        if (e.key === 'Escape') {
+          suggestionsBox.hidden = true;
+        }
+      });
+
       chips.forEach(chip => {
         chip.addEventListener('click', () => {
           chips.forEach(c => c.classList.remove('active'));
@@ -3831,14 +3915,8 @@
         });
       });
 
-      priceMinInput?.addEventListener('input', () => {
-        syncPriceSlider('min');
-        updateView();
-      });
-      priceMaxInput?.addEventListener('input', () => {
-        syncPriceSlider('max');
-        updateView();
-      });
+      priceMinInput?.addEventListener('input', () => { syncPriceSlider('min'); updateView(); });
+      priceMaxInput?.addEventListener('input', () => { syncPriceSlider('max'); updateView(); });
       priceMiniReset?.addEventListener('click', () => {
         if (!priceMinInput || !priceMaxInput) return;
         priceMinInput.value = globalMin;
@@ -3849,21 +3927,21 @@
 
       resetBtn?.addEventListener('click', () => {
         activeBrand = 'ALL';
-        search.value = '';
+        searchInput.value = '';
         setSortOption('default');
         closeAllPopovers();
+        suggestionsBox.hidden = true;
+        clearHighlights();
 
         if (priceMinInput && priceMaxInput) {
           priceMinInput.value = globalMin;
           priceMaxInput.value = globalMax;
           syncPriceSlider();
         }
-
         chips.forEach(c => c.classList.toggle('active', c.dataset.brand === 'ALL'));
         updateView();
       });
 
-      search.addEventListener('input', updateView);
       setSortOption('default');
       syncPriceSlider();
       syncChipArrows();
