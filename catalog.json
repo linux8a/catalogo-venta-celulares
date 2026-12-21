@@ -1,6 +1,23 @@
 {
   "scrape": [
     {
+      "id": "maxwest-astro-a10",
+      "match_key": "maxwestastroa10",
+      "source": "scrape",
+      "brand": "Otras Marcas",
+      "full_title": "Maxwest Astro A10",
+      "model": "Maxwest Astro A10",
+      "color": "",
+      "specs": "Edición Estándar",
+      "price": 124.99,
+      "price_base": 124.99,
+      "img": "./assets/img/maxwest-astro-a10.webp",
+      "wa_url": "",
+      "search_text": "otras marcas maxwest astro a10  edición estándar",
+      "badge_bg": "",
+      "badge_fg": ""
+    },
+    {
       "id": "cubot-a20-4-128gb",
       "match_key": "cubota20",
       "source": "scrape",
@@ -14,6 +31,23 @@
       "img": "./assets/img/cubot-a20-4-128gb.webp",
       "wa_url": "",
       "search_text": "cubot cubot a20 (4+128gb)  4 gb · 128 gb",
+      "badge_bg": "",
+      "badge_fg": ""
+    },
+    {
+      "id": "invens-note-18-4-64gb",
+      "match_key": "invensnote18",
+      "source": "scrape",
+      "brand": "INVENS",
+      "full_title": "Invens Note 18 (4+64Gb)",
+      "model": "Invens Note 18",
+      "color": "",
+      "specs": "4 GB · 64 GB",
+      "price": 99.99,
+      "price_base": 99.99,
+      "img": "./assets/img/invens-note-18-4-64gb.webp",
+      "wa_url": "",
+      "search_text": "invens invens note 18 (4+64gb)  4 gb · 64 gb",
       "badge_bg": "",
       "badge_fg": ""
     },
@@ -104,7 +138,7 @@
     },
     {
       "id": "tableta-android-15-callsky-tab-de-10-1-pulgadas-con-12-gb-de-ram-extendida-y-192-gb-incluidos-64gb-b-tf128g",
-      "match_key": "tabletaandroid15callskytabde101pulgadascon12deramextendiday192incluidos64gbbtf128g",
+      "match_key": "tabletaandroid15callskytabde101pulgadasconderamextendidayincluidosbtf128g",
       "source": "scrape",
       "brand": "SKY",
       "full_title": "Tableta Android 15 Callsky-Tab de 10.1 pulgadas con 12 GB de RAM extendida y 192 GB incluidos 64GB-B-TF128G",
@@ -121,7 +155,7 @@
     },
     {
       "id": "android-16-tablet-10-inch-tablet-con-octa-core-24gb-ram-64gb-rom-2tb-expand-gemini-ai-6000mah-wifi",
-      "match_key": "android16tablet10inchtabletconoctacore24gbram64gbrom2tbexpandgeminiai6000mahwifi",
+      "match_key": "android16tablet10inchtabletconoctacoreramromexpandgeminiai6000mahwifi",
       "source": "scrape",
       "brand": "Otras Marcas",
       "full_title": "Android 16 Tablet, 10 Inch Tablet con Octa-Core, 24GB RAM 64GB ROM 2TB Expand, Gemini AI, 6000mAh, WiFi",
@@ -138,7 +172,7 @@
     },
     {
       "id": "tablet-lenovo-tab-one-de-8-7-pulgadas-hd-con-4-gb-de-ram-y-64-gb",
-      "match_key": "tabletlenovotabonede87pulgadashdcon4deramy64",
+      "match_key": "tabletlenovotabonede87pulgadashdconderamy",
       "source": "scrape",
       "brand": "Otras Marcas",
       "full_title": "Tablet Lenovo Tab One de 8.7 pulgadas HD con 4 GB de RAM y 64 GB",
@@ -155,7 +189,7 @@
     },
     {
       "id": "tablet-teclast-p35-de-10-1-pulgadas-con-gps-16-gb-de-ram-y-2-tb-expandible",
-      "match_key": "tabletteclastp35de101pulgadascongps16deramy2expandible",
+      "match_key": "tabletteclastp35de101pulgadascongpsderamyexpandible",
       "source": "scrape",
       "brand": "Teclast",
       "full_title": "Tablet TECLAST P35 de 10.1 pulgadas con GPS, 16 GB de RAM y 2 TB expandible",
@@ -305,50 +339,16 @@
       "search_text": "xiaomi / redmi / poco poco c81x (3+64gb)  3 gb · 64 gb",
       "badge_bg": "",
       "badge_fg": ""
-    },
-    {
-      "id": "tcl-605-4-8-128gb",
-      "match_key": "tcl605",
-      "source": "scrape",
-      "brand": "TCL",
-      "full_title": "TCL 605 (4+8+128GB)",
-      "model": "TCL 605",
-      "color": "",
-      "specs": "4 GB (+8 GB virtual) · 128 GB",
-      "price": 132.51,
-      "price_base": 132.51,
-      "img": "./assets/img/tcl-605-4-8-128gb.webp",
-      "wa_url": "",
-      "search_text": "tcl tcl 605 (4+8+128gb)  4 gb (+8 gb virtual) · 128 gb",
-      "badge_bg": "",
-      "badge_fg": ""
-    },
-    {
-      "id": "sky-t10-elite-4-32gb",
-      "match_key": "skyt10elite",
-      "source": "scrape",
-      "brand": "SKY",
-      "full_title": "SKY T10 Elite (4+32Gb)",
-      "model": "SKY T10 Elite",
-      "color": "",
-      "specs": "4 GB · 32 GB",
-      "price": 122.71,
-      "price_base": 122.71,
-      "img": "./assets/img/sky-t10-elite-4-32gb.webp",
-      "wa_url": "",
-      "search_text": "sky sky t10 elite (4+32gb)  4 gb · 32 gb",
-      "badge_bg": "",
-      "badge_fg": ""
     }
   ],
   "__meta__": {
-    "updated_at": "2026-12-21T18:21:23Z",
+    "updated_at": "2026-12-21T22:37:29Z",
     "stored": {
       "manual": 40,
       "scrape": 20
     },
-    "visible_products": 44,
-    "manual_wins_over_scrape": 16
+    "visible_products": 46,
+    "manual_wins_over_scrape": 14
   },
   "manual": [
     {

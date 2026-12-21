@@ -233,17 +233,16 @@ class Product:
     @property
     def match_key(self) -> str:
         """
-        Coarser key used to detect "the same phone" across sources:
-        removes parenthetical specs, symbols, spaces, and case differences so
-        'Alcatel 1 (1+16Gb)' and 'Alcatel 1' match correctly.
+        Deduplicación agresiva: elimina todo lo que está entre paréntesis,
+        capacidades de memoria (GB/TB), y espacios.
         """
         if self._match_key:
             return self._match_key
-        # Quitar todo lo que está entre paréntesis (memorias, RAM, etc.)
-        name = re.sub(r"\([^)]*\)", " ", self.full_title or self.model or "")
-        # Quitar palabras como color, specs, etc.
-        name = re.sub(r"\b(color|colour|gb|tb)\b", " ", name, flags=re.IGNORECASE)
-        # Dejar solo letras y números en minúsculas y sin espacios intermedios
+        # Quitar paréntesis y su contenido
+        name = re.sub(r"\([^)]*\)", "", self.full_title or self.model or "")
+        # Quitar memorias numéricas + GB/TB
+        name = re.sub(r"\d+\s*(gb|tb)", "", name, flags=re.IGNORECASE)
+        # Limpiar caracteres especiales y dejar solo alfanuméricos
         cleaned = "".join(ch.lower() for ch in name if ch.isalnum())
         self._match_key = cleaned if cleaned else slugify(self.full_title)
         return self._match_key
