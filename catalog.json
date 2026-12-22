@@ -342,7 +342,7 @@
     }
   ],
   "__meta__": {
-    "updated_at": "2026-12-21T22:37:29Z",
+    "updated_at": "2026-12-22T03:16:49Z",
     "stored": {
       "manual": 40,
       "scrape": 20
@@ -353,7 +353,7 @@
   "manual": [
     {
       "id": "tableta-android-15-callsky-tab-de-10-1-pulgadas-con-12-gb-de-ram-extendida-y-192-gb-incluidos-64gb-b-tf128g",
-      "match_key": "tabletaandroid15callskytabde101pulgadascon12deramextendiday192incluidos64gbbtf128g",
+      "match_key": "tabletaandroid15callskytabde101pulgadasconderamextendidayincluidosbtf128g",
       "source": "manual",
       "brand": "Tableta",
       "full_title": "Tableta Android 15 Callsky-Tab de 10.1 pulgadas con 12 GB de RAM extendida y 192 GB incluidos 64GB-B-TF128G",
@@ -370,7 +370,7 @@
     },
     {
       "id": "android-16-tablet-10-inch-tablet-con-octa-core-24gb-ram-64gb-rom-2tb-expand-gemini-ai-6000mah-wifi",
-      "match_key": "android16tablet10inchtabletconoctacore24gbram64gbrom2tbexpandgeminiai6000mahwifi",
+      "match_key": "android16tablet10inchtabletconoctacoreramromexpandgeminiai6000mahwifi",
       "source": "manual",
       "brand": "Android",
       "full_title": "Android 16 Tablet, 10 Inch Tablet con Octa-Core, 24GB RAM 64GB ROM 2TB Expand, Gemini AI, 6000mAh, WiFi",
@@ -387,7 +387,7 @@
     },
     {
       "id": "tablet-lenovo-tab-one-de-8-7-pulgadas-hd-con-4-gb-de-ram-y-64-gb",
-      "match_key": "tabletlenovotabonede87pulgadashdcon4deramy64",
+      "match_key": "tabletlenovotabonede87pulgadashdconderamy",
       "source": "manual",
       "brand": "Tablet",
       "full_title": "Tablet Lenovo Tab One de 8.7 pulgadas HD con 4 GB de RAM y 64 GB",
@@ -404,7 +404,7 @@
     },
     {
       "id": "tablet-teclast-p35-de-10-1-pulgadas-con-gps-16-gb-de-ram-y-2-tb-expandible",
-      "match_key": "tabletteclastp35de101pulgadascongps16deramy2expandible",
+      "match_key": "tabletteclastp35de101pulgadascongpsderamyexpandible",
       "source": "manual",
       "brand": "TECLAST",
       "full_title": "Tablet TECLAST P35 de 10.1 pulgadas con GPS, 16 GB de RAM y 2 TB expandible",
@@ -744,7 +744,7 @@
     },
     {
       "id": "tablet-lenovo-tab-one-de-8-7-pulgadas-hd-con-4-gb-de-ram-y-64-gb-est-ndar",
-      "match_key": "tabletlenovotabonede87pulgadashdcon4deramy64",
+      "match_key": "tabletlenovotabonede87pulgadashdconderamy",
       "source": "manual",
       "brand": "Lenovo",
       "full_title": "Tablet Lenovo Tab One de 8.7 pulgadas HD con 4 GB de RAM y 64 GB",
@@ -982,7 +982,7 @@
     },
     {
       "id": "tablet-teclast-p35-de-10-1-pulgadas-con-gps-16-gb-de-ram-y-2-tb-expandible-est-ndar",
-      "match_key": "tabletteclastp35de101pulgadascongps16deramy2expandible",
+      "match_key": "tabletteclastp35de101pulgadascongpsderamyexpandible",
       "source": "manual",
       "brand": "Teclast",
       "full_title": "Tablet TECLAST P35 de 10.1 pulgadas con GPS, 16 GB de RAM y 2 TB expandible",
