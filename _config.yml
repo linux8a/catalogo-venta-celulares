@@ -1,0 +1,10 @@
+# _config.yml
+title: "Catálogo de Celulares"
+email: "tu-email@example.com"
+description: "Catálogo y solución de venta de celulares."
+baseurl: "" # el subcamino de tu sitio, ej. /blog
+url: "https://example.com" # la dirección base de tu host
+
+markdown: kramdown
+plugins:
+  - jekyll-feed
