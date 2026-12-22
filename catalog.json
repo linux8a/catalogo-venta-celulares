@@ -587,8 +587,8 @@
       "model": "Galaxy F07 (4+64Gb)",
       "color": "Green (Verde)",
       "specs": "Color: Green (Verde)",
-      "price": 145.59,
-      "price_base": 145.59,
+      "price": 139.59,
+      "price_base": 139.59,
       "img": "",
       "wa_url": "",
       "search_text": "samsung samsung galaxy f07 (4+64gb) green (verde) color: green (verde)",
@@ -682,7 +682,7 @@
     }
   ],
   "__meta__": {
-    "updated_at": "2026-12-22T03:36:04Z",
+    "updated_at": "2026-12-22T05:00:07Z",
     "stored": {
       "manual": 40,
       "scrape": 0
