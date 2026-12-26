@@ -198,7 +198,7 @@
       "specs": "Color: N/D · Descripción Tablet TECLAST P35 para familia, estudio y entretenimiento La TECLAST P35 es una tablet",
       "price": 114.77,
       "price_base": 114.77,
-      "img": "",
+      "img": "./assets/img/tablet-teclast-p35-de-10-1-pulgadas-con-gps-16-gb-de-ram-y-2-tb-expandible-n-d.webp",
       "wa_url": "",
       "search_text": "teclast tablet teclast p35 de 10.1 pulgadas con gps, 16 gb de ram y 2 tb expandible n/d color: n/d · descripción tablet teclast p35 para familia, estudio y entretenimiento la teclast p35 es una tablet",
       "badge_bg": "",
@@ -215,7 +215,7 @@
       "specs": "Color: N/D · Descripción Tablet YESTEL T13: productividad y entretenimiento en un formato 2 en 1 La YESTEL T13 e",
       "price": 119.06,
       "price_base": 119.06,
-      "img": "",
+      "img": "./assets/img/android-13-tablet-10-1-n-d.webp",
       "wa_url": "",
       "search_text": "android android 13 tablet, 10.1 n/d color: n/d · descripción tablet yestel t13: productividad y entretenimiento en un formato 2 en 1 la yestel t13 e",
       "badge_bg": "",
@@ -249,7 +249,7 @@
       "specs": "Color: N/D · Descripción Pantalla grande y fluida de 120Hz El TECNO Spark Go 3 cuenta con una amplia pantalla de",
       "price": 166.89,
       "price_base": 166.89,
-      "img": "",
+      "img": "./assets/img/tecno-spark-go-3-4-64gb-n-d.webp",
       "wa_url": "",
       "search_text": "tecno tecno spark go 3 (4+64gb) n/d color: n/d · descripción pantalla grande y fluida de 120hz el tecno spark go 3 cuenta con una amplia pantalla de",
       "badge_bg": "",
@@ -342,7 +342,7 @@
     }
   ],
   "__meta__": {
-    "updated_at": "2026-12-25T19:14:24Z",
+    "updated_at": "2026-12-26T17:56:56Z",
     "stored": {
       "manual": 20,
       "scrape": 0
