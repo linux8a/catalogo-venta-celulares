@@ -339,15 +339,49 @@
       "search_text": "poco poco c81x (3+64gb) n/d color: n/d · descripción smartphone / tablet poco c81x (3+64gb). disponible en stock.",
       "badge_bg": "",
       "badge_fg": ""
+    },
+    {
+      "id": "samsung-galaxy-a08-4-64gb-155-25",
+      "match_key": "samsunggalaxya08",
+      "source": "manual",
+      "brand": "Samsung",
+      "full_title": "Samsung Galaxy A08 (4+64Gb)",
+      "model": "Galaxy A08 (4+64Gb)",
+      "color": "$155.25",
+      "specs": "Color: $155.25 · Para quien quiere un celular para el día a día, con batería grande y pantalla amplia. Se mueve suelto en lo de cada día y funciona con el 4G de Cuba. Batería Tiene una batería grande, de 6,000 mAh, para estar más tiempo lejos del cargador. Admite carga rápida de hasta 25 W. Pantalla y rendimiento La pantalla es de 6.7 pulgadas y al deslizar va suave (90 Hz), pero es HD+ (720 x 1600), así que no es de las más nítidas. El procesador Helio G99, con",
+      "price": 177.43,
+      "price_base": 177.43,
+      "img": "",
+      "wa_url": "",
+      "search_text": "samsung samsung galaxy a08 (4+64gb) $155.25 color: $155.25 · para quien quiere un celular para el día a día, con batería grande y pantalla amplia. se mueve suelto en lo de cada día y funciona con el 4g de cuba. batería tiene una batería grande, de 6,000 mah, para estar más tiempo lejos del cargador. admite carga rápida de hasta 25 w. pantalla y rendimiento la pantalla es de 6.7 pulgadas y al deslizar va suave (90 hz), pero es hd+ (720 x 1600), así que no es de las más nítidas. el procesador helio g99, con",
+      "badge_bg": "",
+      "badge_fg": ""
+    },
+    {
+      "id": "hotwav-a17-pro-max-3-128gb-104-38",
+      "match_key": "hotwava17promax",
+      "source": "manual",
+      "brand": "Hotwav",
+      "full_title": "HOTWAV A17 Pro Max (3+128Gb)",
+      "model": "HOTWAV A17 Pro Max (3+128Gb)",
+      "color": "$104.38",
+      "specs": "Color: $104.38 · Para quien quiere un celular sencillo para el día a día, con pantalla grande y bastante espacio. No está pensado para juegos exigentes ni para quien busca fotos de mucho detalle. Pantalla Es grande (6.75 pulgadas)",
+      "price": 119.29,
+      "price_base": 119.29,
+      "img": "",
+      "wa_url": "",
+      "search_text": "hotwav hotwav a17 pro max (3+128gb) $104.38 color: $104.38 · para quien quiere un celular sencillo para el día a día, con pantalla grande y bastante espacio. no está pensado para juegos exigentes ni para quien busca fotos de mucho detalle. pantalla es grande (6.75 pulgadas)",
+      "badge_bg": "",
+      "badge_fg": ""
     }
   ],
   "__meta__": {
-    "updated_at": "2026-12-27T18:23:54Z",
+    "updated_at": "2026-12-28T23:15:34Z",
     "stored": {
-      "manual": 20,
+      "manual": 22,
       "scrape": 0
     },
-    "visible_products": 20,
+    "visible_products": 22,
     "manual_wins_over_scrape": 0
   }
 }
